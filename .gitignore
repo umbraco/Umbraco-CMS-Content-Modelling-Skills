@@ -52,3 +52,15 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+# Skill eval workspaces and run output
+/*-workspace/
+.agents/
+skills-lock.json
+.DS_Store
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Skill validation reports
+validation-report.json
+test-report.json
