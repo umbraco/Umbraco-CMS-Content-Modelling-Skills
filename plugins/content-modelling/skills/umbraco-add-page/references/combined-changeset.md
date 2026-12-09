@@ -10,15 +10,15 @@ data type.
 
 | Part the page needs | When | Rules from | Pages written |
 |---|---|---|---|
-| New data type for a page field | Nothing on the site fits | [umbraco-add-data-type](../../umbraco-add-data-type/SKILL.md#used-by-another-skill) | `Data-Types/<Editor-Kind>/<Name-Slug>.md`, plus the folder index if the folder is new |
-| SEO composition | The site has none | [umbraco-add-composition](../../umbraco-add-composition/SKILL.md#used-by-another-skill) | `Document-Types/Compositions/SeoComposition.md`, plus the `Compositions` index and `Data-Types/Toggle/Toggle-default-on.md` if needed |
+| New data type for a page field | Nothing on the site fits | `umbraco-add-data-type`, *Used by another skill* | `Data-Types/<Editor-Kind>/<Name-Slug>.md`, plus the folder index if the folder is new |
+| SEO composition | The site has none | `umbraco-add-composition`, *Used by another skill* | `Document-Types/Compositions/SeoComposition.md`, plus the `Compositions` index and `Data-Types/Toggle/Toggle-default-on.md` if needed |
 | Sharing or page-details composition | Missing | Not added; named as a follow-up | None |
-| New block | The user names a block that does not exist | [umbraco-add-block](../../umbraco-add-block/SKILL.md#used-by-another-skill) | `Document-Types/Elements/...`, `Elements/Settings/...`, `Elements/Compositions/...`, `Data-Types/Block-List/...` as the block needs |
-| Single new element | One element with no settings and no repeater | [umbraco-add-element-type](../../umbraco-add-element-type/SKILL.md#used-by-another-skill) | `Document-Types/Elements/<AliasPascalCase>.md` |
-| Block area | The page has one | [umbraco-configure-block-editor](../../umbraco-configure-block-editor/SKILL.md#used-by-another-skill), approach A | `Data-Types/Block-Grid/<Placement>-Block-Grid.md`: Create, or Update keeping every existing entry |
+| New block | The user names a block that does not exist | `umbraco-add-block`, *Used by another skill* | `Document-Types/Elements/...`, `Elements/Settings/...`, `Elements/Compositions/...`, `Data-Types/Block-List/...` as the block needs |
+| Single new element | One element with no settings and no repeater | `umbraco-add-element-type`, *Used by another skill* | `Document-Types/Elements/<AliasPascalCase>.md` |
+| Block area | The page has one | `umbraco-configure-block-editor`, *Used by another skill*, approach A | `Data-Types/Block-Grid/<Placement>-Block-Grid.md`: Create, or Update keeping every existing entry |
 | Master template | The site has none | This skill | `Templates/Master.md` |
 | Page template | Always | This skill | `Templates/<MasterPascalCase>/<AliasPascalCase>.md` |
-| Page schema | Always | [umbraco-add-document-type](../../umbraco-add-document-type/SKILL.md#used-by-another-skill), role page | `Document-Types/<AliasPascalCase>.md` |
+| Page schema | Always | `umbraco-add-document-type`, *Used by another skill*, role page | `Document-Types/<AliasPascalCase>.md` |
 | Page behaviour: template link, allowed at root, own children | Always | This skill | The same page |
 | Parent update | The parent exists | This skill | `Document-Types/HomePage.md` (Update) |
 | Home page | The site has none | Ask, then this skill with the kind Root | `Document-Types/HomePage.md` and its template |
@@ -45,7 +45,7 @@ rows.
 ## Apply order
 
 Leaves first, matching
-[apply-via-mcp.md](../../umbraco-content-requirements-documentation/references/apply-via-mcp.md#order).
+`umbraco-content-requirements-documentation` → `references/apply-via-mcp.md`, *Order*.
 Keep only the rows the page needs, each with its condition removed, and keep the numbering
 contiguous in the checklist.
 

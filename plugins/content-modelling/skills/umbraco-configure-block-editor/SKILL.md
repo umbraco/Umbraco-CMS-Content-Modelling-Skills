@@ -23,15 +23,15 @@ for the user's approval, apply it, then read it back.
 
 The blocks themselves (content elements, with a settings model when they have style options, and
 child items) are made by
-[`umbraco-add-block`](../umbraco-add-block/SKILL.md), and a single element by
-[`umbraco-add-element-type`](../umbraco-add-element-type/SKILL.md). This skill registers them in a
-block area; see [the terms](../umbraco-content-model-conventions/SKILL.md#terms).
+`umbraco-add-block`, and a single element by
+`umbraco-add-element-type`. This skill registers them in a
+block area; see the terms (`umbraco-content-model-conventions`, *Terms*).
 
-The rules come from [`umbraco-content-model-conventions`](../umbraco-content-model-conventions/SKILL.md),
+The rules come from `umbraco-content-model-conventions`,
 and the requirements doc format and the six-step workflow from
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md)
-([change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md));
-both must be installed alongside this one. If a link into either cannot be read, stop and say so.
+`umbraco-content-requirements-documentation`
+(`references/change-workflow.md`);
+both must be installed alongside this one. If either cannot be found or read, stop and say so.
 
 ## Approaches
 
@@ -63,16 +63,16 @@ both must be installed alongside this one. If a link into either cannot be read,
 
 Not a third approach: both approaches use the Umbraco Developer MCP when it is connected,
 otherwise a manual walkthrough from the same requirements doc; see
-[change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md#5-apply).
+`umbraco-content-requirements-documentation` → `references/change-workflow.md`, *5. Apply*.
 
 ## Used by another skill
 
 Two skills call this one, both for approach A:
 
-- [`umbraco-add-page`](../umbraco-add-page/SKILL.md), for the block area a new page has: the
+- `umbraco-add-page`, for the block area a new page has: the
   Block Grid for that placement, created if the site has none, or an Update that keeps every
   existing entry if it has one, and the `mainContent` (or sidebar) property on the page.
-- [`umbraco-add-block`](../umbraco-add-block/SKILL.md), to place one new block in an existing
+- `umbraco-add-block`, to place one new block in an existing
   block area the user names: an Update of that Block Grid adding one entry with the block's
   settings model (or `—` when it has none), keeping every existing entry.
 
@@ -84,7 +84,7 @@ When called from another skill:
   data type page as Create or Update.
 - **Hand back** the page, its dependency flags and its checklist row, which the caller places
   after the elements it registers and before the page that uses it
-  ([combined-changeset.md](../umbraco-add-page/references/combined-changeset.md)).
+  (`umbraco-add-page` → `references/combined-changeset.md`).
 - **Do not stop for approval and do not apply.** The caller owns the changeset, the single
   approval gate and the apply; the apply and verify notes in approach A still apply to the grid
   it wrote. Removing a block or tightening a limit is never part of a call from another skill.
@@ -94,13 +94,13 @@ When called from another skill:
 Targets **Umbraco 17+**. The editor and editor UI aliases (`Umbraco.BlockGrid`,
 `Umb.PropertyEditorUi.BlockGrid`, `Umbraco.BlockList`, `Umb.PropertyEditorUi.BlockList`) were read
 from the Umbraco 17.5.3 packages. MCP tool names were checked as described in
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md#version-compatibility);
+`umbraco-content-requirements-documentation`, *Version compatibility*;
 the connected tool list is the authority.
 
 ## Best practices
 
 - **Two places that allow different blocks get two data types**, so changing one never changes
-  the other; see [naming.md](../umbraco-content-model-conventions/references/naming.md#data-types).
+  the other; see `umbraco-content-model-conventions` → `references/naming.md`, *Data types*.
 - **Register blocks with their settings models, when they have one.** A block's styling is chosen
   where it is registered; register the content element and its settings element together.
   Settings are optional: a block with no style options is registered with settings `—`.
@@ -108,7 +108,7 @@ the connected tool list is the authority.
   Removing one, or tightening a limit, affects pages that already use it: read what uses the data
   type first, and never remove a block that content still uses.
 - **Limits live in the data type**, not in the property's validation; see
-  [naming.md](../umbraco-content-model-conventions/references/naming.md#data-types).
+  `umbraco-content-model-conventions` → `references/naming.md`, *Data types*.
 - "Just add it to the grid" is a request for the change, not approval of a requirements doc the
   user has not yet seen.
 

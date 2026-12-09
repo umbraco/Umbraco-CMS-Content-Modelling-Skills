@@ -24,15 +24,15 @@ down, stop for the user's approval, apply it, then read it back.
 
 "Folder" here is a **document type** that holds content nodes, not the organisational folders in
 the Settings tree. The schema of the folder and item types is decided by
-[`umbraco-add-document-type`](../umbraco-add-document-type/SKILL.md#used-by-another-skill) with
+`umbraco-add-document-type`, *Used by another skill* with
 the role data folder or item; this skill adds the content-tree behaviour and the picker.
 
 The rules come from
-[`umbraco-content-model-conventions`](../umbraco-content-model-conventions/SKILL.md), and the
+`umbraco-content-model-conventions`, and the
 requirements doc format and the six-step workflow from
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md)
-([change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md));
-both must be installed alongside this one. If a link into either cannot be read, stop and say so.
+`umbraco-content-requirements-documentation`
+(`references/change-workflow.md`);
+both must be installed alongside this one. If either cannot be found or read, stop and say so.
 
 ## Steps
 
@@ -49,14 +49,14 @@ both must be installed alongside this one. If a link into either cannot be read,
 ### How to decide between MCP and manual
 
 MCP when connected, otherwise a manual walkthrough from the same requirements doc; see
-[change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md#5-apply).
+`umbraco-content-requirements-documentation` → `references/change-workflow.md`, *5. Apply*.
 
 ## Version compatibility
 
 Targets **Umbraco 17+**. The picker uses `Umbraco.MultiNodeTreePicker` with the editor UI
 `Umb.PropertyEditorUi.ContentPicker`, read from the Umbraco 17.5.3 packages. MCP tool names were
 checked as described in
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md#version-compatibility);
+`umbraco-content-requirements-documentation`, *Version compatibility*;
 the connected tool list is the authority.
 
 ## Best practices
@@ -67,7 +67,7 @@ the connected tool list is the authority.
 - **Data is not a page.** Folders and items have no template and no SEO or sharing compositions.
   They live in `Data/` in the Document Types tree and at the content root beside the home page,
   sorted after it; see
-  [allowed-children-and-root.md](../umbraco-content-model-conventions/references/allowed-children-and-root.md#allowed-at-root).
+  `umbraco-content-model-conventions` → `references/allowed-children-and-root.md`, *Allowed at root*.
 - **A controlled list is content, not tags.** Categories, topics and regions that the site filters
   or groups by are data items picked by id; free-form tags are for editor-invented keywords. The
   choice is in [taxonomy.md](references/taxonomy.md).
@@ -77,7 +77,7 @@ the connected tool list is the authority.
   different configurations, and each is its own data type.
 - **"Just add categories" is a request for the change, not approval** of a requirements doc the
   user has not yet seen; the gate is in
-  [change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md#4-stop-for-approval).
+  `umbraco-content-requirements-documentation` → `references/change-workflow.md`, *4. Stop for approval*.
 
 ## Validation
 

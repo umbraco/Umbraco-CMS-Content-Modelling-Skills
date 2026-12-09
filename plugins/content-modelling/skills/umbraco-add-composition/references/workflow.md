@@ -1,7 +1,7 @@
 # Workflow
 
 Follow
-[the six steps](../../umbraco-content-requirements-documentation/references/change-workflow.md).
+the six steps (`umbraco-content-requirements-documentation` → `references/change-workflow.md`).
 This file adds only what a composition needs at each step.
 
 ## 1. Inspect
@@ -25,14 +25,14 @@ uses an existing composition.
 
 | Decision | For a composition | Rule |
 |---|---|---|
-| The concern | One job; two jobs are two compositions | [compositions.md](../../umbraco-content-model-conventions/references/compositions.md#when-to-make-one) |
-| Name and alias | Title Case name and camelCase alias, both ending `Composition` (`seoComposition`) | [naming.md](../../umbraco-content-model-conventions/references/naming.md) |
-| Folder | `Compositions/` | [tree-organisation.md](../../umbraco-content-model-conventions/references/tree-organisation.md) |
-| Icon | `icon-settings` or a noun that fits, no colour | [icons-and-colours.md](../../umbraco-content-model-conventions/references/icons-and-colours.md#colour-by-role) |
-| Description | "Adds ..." | [descriptions.md](../../umbraco-content-model-conventions/references/descriptions.md) |
-| Tab, group and sorts | The standard tab and group for the concern | [standard-compositions.md](standard-compositions.md), [tabs-groups-sorts.md](../../umbraco-content-model-conventions/references/tabs-groups-sorts.md) |
+| The concern | One job; two jobs are two compositions | `umbraco-content-model-conventions` → `references/compositions.md`, *When to make one* |
+| Name and alias | Title Case name and camelCase alias, both ending `Composition` (`seoComposition`) | `umbraco-content-model-conventions` → `references/naming.md` |
+| Folder | `Compositions/` | `umbraco-content-model-conventions` → `references/tree-organisation.md` |
+| Icon | `icon-settings` or a noun that fits, no colour | `umbraco-content-model-conventions` → `references/icons-and-colours.md`, *Colour by role* |
+| Description | "Adds ..." | `umbraco-content-model-conventions` → `references/descriptions.md` |
+| Tab, group and sorts | The standard tab and group for the concern | [standard-compositions.md](standard-compositions.md), `umbraco-content-model-conventions` → `references/tabs-groups-sorts.md` |
 | Fields and data types | Short list, area-prefixed aliases, existing data types first | [standard-compositions.md](standard-compositions.md) |
-| Behaviour | None of its own | [compositions.md](../../umbraco-content-model-conventions/references/compositions.md#rules) |
+| Behaviour | None of its own | `umbraco-content-model-conventions` → `references/compositions.md`, *Rules* |
 | Targets | Selective, by type kind; clashes excluded | [when-to-apply.md](when-to-apply.md) |
 | Vary by culture | Match the targets. `No` on a single-language site | — |
 
@@ -42,11 +42,11 @@ A composition change is these pages:
 
 | Page | From | Location | Action |
 |---|---|---|---|
-| A new data type, only if a field needs one | [data-type.md](../../umbraco-content-requirements-documentation/assets/data-type.md) | `Data-Types/<Editor-Kind>/<Name-Slug>.md` | Create |
-| The composition | [composition.md](../../umbraco-content-requirements-documentation/assets/composition.md) | `Document-Types/Compositions/<AliasPascalCase>.md` | Create |
-| An existing composition that now shares the tab and gains a group | [composition.md](../../umbraco-content-requirements-documentation/assets/composition.md) | `Document-Types/Compositions/<AliasPascalCase>.md` | Update |
-| Each target type, with the composition added to its Compositions row | [document-type.md](../../umbraco-content-requirements-documentation/assets/document-type.md) | Where the type lives, e.g. `Document-Types/<AliasPascalCase>.md` | Update |
-| The changeset | [changeset.md](../../umbraco-content-requirements-documentation/assets/changeset.md) | `_changesets/<yyyy-mm-dd>-<slug>.md` | — |
+| A new data type, only if a field needs one | `umbraco-content-requirements-documentation` → `assets/data-type.md` | `Data-Types/<Editor-Kind>/<Name-Slug>.md` | Create |
+| The composition | `umbraco-content-requirements-documentation` → `assets/composition.md` | `Document-Types/Compositions/<AliasPascalCase>.md` | Create |
+| An existing composition that now shares the tab and gains a group | `umbraco-content-requirements-documentation` → `assets/composition.md` | `Document-Types/Compositions/<AliasPascalCase>.md` | Update |
+| Each target type, with the composition added to its Compositions row | `umbraco-content-requirements-documentation` → `assets/document-type.md` | Where the type lives, e.g. `Document-Types/<AliasPascalCase>.md` | Update |
+| The changeset | `umbraco-content-requirements-documentation` → `assets/changeset.md` | `_changesets/<yyyy-mm-dd>-<slug>.md` | — |
 
 Points specific to a composition:
 
@@ -54,9 +54,9 @@ Points specific to a composition:
 - The `Compositions` folder is listed in Dependencies as a `document-type-container`, flagged
   `New in this changeset` if it is created now, and the `Folder` breadcrumb links to the index
   pages. Write missing index pages from
-  [folder-index.md](../../umbraco-content-requirements-documentation/assets/folder-index.md).
+  `umbraco-content-requirements-documentation` → `assets/folder-index.md`.
 - **The targets.** Every target is an existing type, written as
-  [requirements-lifecycle.md](../../umbraco-content-requirements-documentation/references/requirements-lifecycle.md#updating-a-type-that-already-exists)
+  `umbraco-content-requirements-documentation` → `references/requirements-lifecycle.md`, *Updating a type that already exists*
   describes; each one is its own checklist item, so the user approves the exact list and a failure
   leaves a record of which types have the composition.
 - Types left out because of a clash are named in the summary with the reason.
@@ -76,9 +76,9 @@ The changeset's checklist, in apply order:
 
 For a composition, call out: every **existing** type that will change, any type left out and why,
 and anything that would need a content migration. Then stop; see
-[the approval gate](../../umbraco-content-requirements-documentation/references/change-workflow.md#4-stop-for-approval).
+the approval gate (`umbraco-content-requirements-documentation` → `references/change-workflow.md`, *4. Stop for approval*).
 If the user asked for the backoffice steps and the MCP is not connected, see
-[apply-manually.md](../../umbraco-content-requirements-documentation/references/apply-manually.md#asked-for-the-steps-before-approval).
+`umbraco-content-requirements-documentation` → `references/apply-manually.md`, *Asked for the steps before approval*.
 
 ## 5. Apply
 

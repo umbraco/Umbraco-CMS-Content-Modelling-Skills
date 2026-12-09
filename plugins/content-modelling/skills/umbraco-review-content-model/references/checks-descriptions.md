@@ -1,14 +1,14 @@
 # Checks: descriptions and icons
 
-Rules: [descriptions.md](../../umbraco-content-model-conventions/references/descriptions.md),
-[icons-and-colours.md](../../umbraco-content-model-conventions/references/icons-and-colours.md).
+Rules: `umbraco-content-model-conventions` → `references/descriptions.md`,
+`umbraco-content-model-conventions` → `references/icons-and-colours.md`.
 
 ## Descriptions
 
 | Check | How to detect | Severity | Fix with |
 |---|---|---|---|
 | Type with no description | Empty `description` on a document type or element type | Low | the owning skill |
-| Composition not described as "Adds ..." | A composition description that does not start "Adds" | Low | [umbraco-add-composition](../../umbraco-add-composition/SKILL.md) |
+| Composition not described as "Adds ..." | A composition description that does not start "Adds" | Low | `umbraco-add-composition` |
 | Description restates the name | "The title" on Title, "Article page" on Article Page | Low | the owning skill |
 | Property with a fallback or default not explained | An `...Override` property, a SEO field or a default-on toggle whose description does not say what happens when it is empty | Low | the owning skill |
 | Limit not mentioned | A property whose data type enforces a limit the description does not state | Low | the owning skill |

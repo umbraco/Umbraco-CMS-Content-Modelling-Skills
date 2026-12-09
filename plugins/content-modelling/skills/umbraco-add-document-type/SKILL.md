@@ -20,21 +20,21 @@ description: >
 Adds the **schema of one document type**: what it is called, where it sits in the Document Types
 tree, its tabs and fields, which compositions it takes and whether it varies by culture. Never a
 template. A template is what makes a page, and a page belongs to
-[`umbraco-add-page`](../umbraco-add-page/SKILL.md), which calls this skill for the page's schema
+`umbraco-add-page`, which calls this skill for the page's schema
 and adds the behaviour itself. It works requirements-first: write the change down, stop for the
 user's approval, apply it, then read it back.
 
 A document type's nodes can still have a URL; nothing renders them as a page without a template.
 So whether something is a page is a question of intent: will visitors land on it? See
-[the terms](../umbraco-content-model-conventions/SKILL.md#terms) and
+the terms (`umbraco-content-model-conventions`, *Terms*) and
 [type-roles.md](references/type-roles.md).
 
 The rules come from
-[`umbraco-content-model-conventions`](../umbraco-content-model-conventions/SKILL.md), and the
+`umbraco-content-model-conventions`, and the
 requirements doc format and the six-step workflow from
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md)
-([change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md));
-both must be installed alongside this one. If a link into either cannot be read, stop and say so.
+`umbraco-content-requirements-documentation`
+(`references/change-workflow.md`);
+both must be installed alongside this one. If either cannot be found or read, stop and say so.
 
 ## Steps
 
@@ -53,21 +53,21 @@ both must be installed alongside this one. If a link into either cannot be read,
 When the user asks for "a document type" and it is not clear whether visitors will land on it,
 ask that one question and nothing else: "Will visitors land on this on the website, or is it
 data that pages use?" A page is hard to mistake once named: a Careers page, a Contact page. It
-goes to [`umbraco-add-page`](../umbraco-add-page/SKILL.md) with its template, however the user
+goes to `umbraco-add-page` with its template, however the user
 phrased the request, and this skill supplies only the schema. A type visitors never land on stays
 here, in its role's folder, with no template.
 
 ### How to decide between MCP and manual
 
 MCP when connected, otherwise a manual walkthrough from the same requirements doc; see
-[change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md#5-apply).
+`umbraco-content-requirements-documentation` → `references/change-workflow.md`, *5. Apply*.
 
 ## Used by another skill
 
-[`umbraco-add-page`](../umbraco-add-page/SKILL.md) calls this skill for a page's schema, with the
-role page; [`umbraco-add-listing-page`](../umbraco-add-listing-page/SKILL.md) for each of its two
-pages; [`umbraco-add-data-folder`](../umbraco-add-data-folder/SKILL.md) for the folder and item
-types; [`umbraco-add-site-settings`](../umbraco-add-site-settings/SKILL.md) for the settings type.
+`umbraco-add-page` calls this skill for a page's schema, with the
+role page; `umbraco-add-listing-page` for each of its two
+pages; `umbraco-add-data-folder` for the folder and item
+types; `umbraco-add-site-settings` for the settings type.
 When called from another skill:
 
 - **Decide the schema rows only** and write the document type's requirements page from
@@ -76,37 +76,37 @@ When called from another skill:
   root, allowed children, collection) to the same page.
 - **Hand back** the page, its dependency flags and its checklist rows (create, fix-up), so the
   caller can merge them
-  ([combined-changeset.md](../umbraco-add-page/references/combined-changeset.md)).
+  (`umbraco-add-page` → `references/combined-changeset.md`).
 - **Do not stop for approval and do not apply.** The caller owns the changeset, the single
   approval gate and the apply.
 
 ## Version compatibility
 
 Targets **Umbraco 17+**. MCP tool names were checked as described in
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md#version-compatibility);
+`umbraco-content-requirements-documentation`, *Version compatibility*;
 the connected tool list is the authority.
 
 ## Best practices
 
 - **A template is what makes a page.** This skill never gives a type one. If the thing asked for
   is a page, say so and hand off; see
-  [templates.md](../umbraco-content-model-conventions/references/templates.md).
+  `umbraco-content-model-conventions` → `references/templates.md`.
 - **The folder says what a type is.** Pages sit at the Document Types root; everything else is in
   `Compositions/`, `Data/` or `Elements/`. A plain type never sits at the root: the linter treats
   anything there, other than `siteSettings`, as a page; see
   [type-roles.md](references/type-roles.md).
 - **No SEO or sharing fields on a type that is not a page.** Search engines never see it; see
-  [when-to-apply.md](../umbraco-add-composition/references/when-to-apply.md#which-types-take-it).
+  `umbraco-add-composition` → `references/when-to-apply.md`, *Which types take it*.
   If the user wants it found, it is a page.
 - **Nothing other than the home page, site settings and data folders goes at root.** A new type
   becomes creatable through a parent's allowed children; see
-  [allowed-children-and-root.md](../umbraco-content-model-conventions/references/allowed-children-and-root.md#allowed-at-root).
+  `umbraco-content-model-conventions` → `references/allowed-children-and-root.md`, *Allowed at root*.
 - **Decide names and sorts before creating anything**; renaming an alias later breaks templates,
   models and queries. Type the alias by hand; see
-  [naming.md](../umbraco-content-model-conventions/references/naming.md#casing).
+  `umbraco-content-model-conventions` → `references/naming.md`, *Casing*.
 - **"Just create it" is a request for the type, not approval** of a requirements doc the user
   has not yet seen; the gate is in
-  [change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md#4-stop-for-approval).
+  `umbraco-content-requirements-documentation` → `references/change-workflow.md`, *4. Stop for approval*.
 
 ## Validation
 

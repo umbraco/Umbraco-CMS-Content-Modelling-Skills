@@ -10,7 +10,7 @@ site filters or groups by. There are two ways to hold them. Choose by who contro
 | Extra fields per value | Yes: a description, an icon, a landing page, a colour | No |
 | Renaming a value | Once, everywhere | On every page that uses it |
 | Typos and duplicates | Prevented | Common ("News", "news", "Newss") |
-| Made with | This skill | [umbraco-add-data-type](../../umbraco-add-data-type/SKILL.md) (the Tags editor) |
+| Made with | This skill | `umbraco-add-data-type` (the Tags editor) |
 
 Use **data items** when the site filters, groups or builds pages by the value, when values need
 their own fields, or when the list is agreed rather than invented per page. Use **tags** for
@@ -34,7 +34,7 @@ display label genuinely differs.
 Most taxonomies are flat. When values need grouping (regions within countries, topics within
 themes), let the folder allow itself so an editor can create sub-folders, and keep the item a
 leaf. The conventions make a data item a leaf
-([allowed-children-and-root.md](../../umbraco-content-model-conventions/references/allowed-children-and-root.md));
+(`umbraco-content-model-conventions` → `references/allowed-children-and-root.md`);
 if the user needs values that are themselves parents of values (a category with sub-categories
 that are also selectable), that departs from the convention. Say so, and let the user choose it
 knowingly.
@@ -48,7 +48,7 @@ filtering and every consumer has to check the type.
 ## Where the picker goes
 
 If every article and news item is categorised, the picker property goes on a composition both
-types share ([umbraco-add-composition](../../umbraco-add-composition/SKILL.md)). If one type uses
+types share (`umbraco-add-composition`). If one type uses
 it, it goes on that type, on its `Content` tab.
 
 **Related:** [workflow.md](workflow.md).

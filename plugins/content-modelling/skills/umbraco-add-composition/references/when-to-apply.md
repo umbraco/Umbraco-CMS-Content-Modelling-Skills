@@ -4,14 +4,14 @@
 
 | Situation | Do |
 |---|---|
-| Two or more types need the same fields, or will soon | Make a composition; see [when to make one](../../umbraco-content-model-conventions/references/compositions.md#when-to-make-one) |
+| Two or more types need the same fields, or will soon | Make a composition; see when to make one (`umbraco-content-model-conventions` → `references/compositions.md`, *When to make one*) |
 | One type needs the fields and nothing else will | Keep them on that type (the same rule). Say why; the user can revisit when a second type appears |
 | The site already has a composition for this concern | Reuse it, or extend it (an Update of that composition), never a second one |
-| The fields are block styling (background colour, anchor, spacing) | Not this skill: a settings composition for a block settings model belongs to [umbraco-add-block](../../umbraco-add-block/SKILL.md), or to [umbraco-add-element-type](../../umbraco-add-element-type/SKILL.md) for a settings composition on its own |
+| The fields are block styling (background colour, anchor, spacing) | Not this skill: a settings composition for a block settings model belongs to `umbraco-add-block`, or to `umbraco-add-element-type` for a settings composition on its own |
 | The request is for a composition that includes another composition | Refuse the nesting. Make the new concern its own flat composition and apply both side by side |
 
 The rules behind these are in
-[compositions.md](../../umbraco-content-model-conventions/references/compositions.md).
+`umbraco-content-model-conventions` → `references/compositions.md`.
 
 ## Which types take it
 
@@ -37,7 +37,7 @@ Element types never take page compositions; blocks are styled through settings c
 When the user says "every page", read that as every **page type** (every type with a template) and
 list them by name in the requirements doc, so the user approves the exact list. Do not add types
 created later automatically: a page added later takes the SEO composition as it is created, because
-[umbraco-add-page](../../umbraco-add-page/SKILL.md) makes SEO mandatory.
+`umbraco-add-page` makes SEO mandatory.
 
 ## What blocks a type from taking it
 

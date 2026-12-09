@@ -2,7 +2,7 @@
 
 Site settings is the one type whose tabs do not follow the global tab sorts: they are numbered
 **0 to 9 in the order an editor reads them**, as
-[tabs-groups-sorts.md](../../umbraco-content-model-conventions/references/tabs-groups-sorts.md#global-tab-sorts)
+`umbraco-content-model-conventions` → `references/tabs-groups-sorts.md`, *Global tab sorts*
 says. The linter rejects a sort above 9 on `siteSettings`.
 
 ## A typical layout
@@ -27,16 +27,16 @@ different sets of fields (for example `Primary` and `Secondary` navigation in He
 
 - **Aliases are area-prefixed where a page has a similar field.** `defaultShareImage`, not
   `shareImage`, so a page's own share image and the site default never read alike
-  ([property-aliases.md](../../umbraco-content-model-conventions/references/property-aliases.md)).
+  (`umbraco-content-model-conventions` → `references/property-aliases.md`).
 - **Links are pickers.** Navigation and footer links pick pages or use the Multi URL Picker, so
   they follow pages that move; never a text field holding a URL.
 - **Repeated structured items are a repeater.** A list of social links with a network, a URL and an
   icon is a Block List of an element, made with
-  [umbraco-add-block](../../umbraco-add-block/SKILL.md) and
-  [umbraco-configure-block-editor](../../umbraco-configure-block-editor/SKILL.md).
+  `umbraco-add-block` and
+  `umbraco-configure-block-editor`.
 - **Descriptions say where the value appears** ("Shown in every page footer.") and what the
   fallback is for defaults ("Used when a page has no share image of its own.")
-  ([descriptions.md](../../umbraco-content-model-conventions/references/descriptions.md)).
+  (`umbraco-content-model-conventions` → `references/descriptions.md`).
 - **Scripts are editor-maintained markup.** Say in the summary that whoever can edit the settings
   node can inject script into every page, so the node's permissions matter.
 

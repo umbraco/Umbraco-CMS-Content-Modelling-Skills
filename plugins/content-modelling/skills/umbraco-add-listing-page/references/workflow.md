@@ -1,12 +1,12 @@
 # Workflow
 
 Follow
-[the six steps](../../umbraco-content-requirements-documentation/references/change-workflow.md).
+the six steps (`umbraco-content-requirements-documentation` → `references/change-workflow.md`).
 This file adds only what a listing pair needs at each step. Each of the two pages is decided the
-way [`umbraco-add-page`](../../umbraco-add-page/SKILL.md) decides one page, called once per page;
-read its [workflow](../../umbraco-add-page/references/workflow.md) for the page-level points
+way `umbraco-add-page` decides one page, called once per page;
+read its workflow (`umbraco-add-page` → `references/workflow.md`) for the page-level points
 (template stub, parent update, SEO is mandatory) rather than repeating them here. The schema rows
-of each page come from [`umbraco-add-document-type`](../../umbraco-add-document-type/references/workflow.md#2-decide)
+of each page come from `umbraco-add-document-type` → `references/workflow.md`, *2. Decide*
 with the role page.
 
 ## 1. Inspect
@@ -26,14 +26,14 @@ For a listing pair, establish:
 
 | Decision | For a listing pair | Rule |
 |---|---|---|
-| Names and aliases | `<Noun> Listing Page` / `<noun>ListingPage` lists `<Noun> Page` / `<noun>Page`; singular noun in both | [naming.md](../../umbraco-content-model-conventions/references/naming.md#suffixes) |
-| Schema of each page: folder, icon, description, tabs, culture | Decided by `add-document-type` with the role page: both at the Document Types root; listing `icon-list`, item a noun that fits, both the page colour; listing described by what it lists, item by what it is | [add-document-type workflow](../../umbraco-add-document-type/references/workflow.md#2-decide) |
-| Compositions | The SEO composition on both, always; the site's other page compositions by kind | [SEO is mandatory](../../umbraco-add-page/references/workflow.md#seo-is-mandatory), [compositions.md](../../umbraco-content-model-conventions/references/compositions.md) |
-| Listing's own fields | Usually none; an intro or featured items at most, on the `Content` tab | [tabs-groups-sorts.md](../../umbraco-content-model-conventions/references/tabs-groups-sorts.md) |
-| Item's own fields | What each item holds: a date to order by, the body; `Content` tab | [property-aliases.md](../../umbraco-content-model-conventions/references/property-aliases.md) |
-| Templates | One each, named after the alias, under the master | [templates.md](../../umbraco-content-model-conventions/references/templates.md) |
-| Allowed children | Listing: the item **and itself**. Item: nothing | [allowed-children-and-root.md](../../umbraco-content-model-conventions/references/allowed-children-and-root.md#allowed-children) |
-| Parent | The home page (and content pages, if the site nests sections); never allowed at root | [allowed-children-and-root.md](../../umbraco-content-model-conventions/references/allowed-children-and-root.md#allowed-at-root) |
+| Names and aliases | `<Noun> Listing Page` / `<noun>ListingPage` lists `<Noun> Page` / `<noun>Page`; singular noun in both | `umbraco-content-model-conventions` → `references/naming.md`, *Suffixes* |
+| Schema of each page: folder, icon, description, tabs, culture | Decided by `add-document-type` with the role page: both at the Document Types root; listing `icon-list`, item a noun that fits, both the page colour; listing described by what it lists, item by what it is | add-document-type workflow (`umbraco-add-document-type` → `references/workflow.md`, *2. Decide*) |
+| Compositions | The SEO composition on both, always; the site's other page compositions by kind | SEO is mandatory (`umbraco-add-page` → `references/workflow.md`, *SEO is mandatory*), `umbraco-content-model-conventions` → `references/compositions.md` |
+| Listing's own fields | Usually none; an intro or featured items at most, on the `Content` tab | `umbraco-content-model-conventions` → `references/tabs-groups-sorts.md` |
+| Item's own fields | What each item holds: a date to order by, the body; `Content` tab | `umbraco-content-model-conventions` → `references/property-aliases.md` |
+| Templates | One each, named after the alias, under the master | `umbraco-content-model-conventions` → `references/templates.md` |
+| Allowed children | Listing: the item **and itself**. Item: nothing | `umbraco-content-model-conventions` → `references/allowed-children-and-root.md`, *Allowed children* |
+| Parent | The home page (and content pages, if the site nests sections); never allowed at root | `umbraco-content-model-conventions` → `references/allowed-children-and-root.md`, *Allowed at root* |
 | Collection view | Its own data type, unless a listing of the same item type already has one | [collection-view.md](collection-view.md) |
 
 The listing allows itself so a large section can be divided into sub-listings of the same kind
@@ -45,16 +45,16 @@ A listing pair is these pages:
 
 | Page | From | Location | Action |
 |---|---|---|---|
-| Any new data type for an item field | [data-type.md](../../umbraco-content-requirements-documentation/assets/data-type.md) | `Data-Types/<Editor-Kind>/<Name-Slug>.md` | Create |
-| The SEO composition, only if the site has none | [composition.md](../../umbraco-content-requirements-documentation/assets/composition.md) | `Document-Types/Compositions/SeoComposition.md` | Create |
-| The collection view | [collection-view-data-type.md](../../umbraco-content-requirements-documentation/assets/collection-view-data-type.md) | `Data-Types/Collection-View/<Name-Slug>.md` | Create |
-| The master template, only if the site has none | [template.md](../../umbraco-content-requirements-documentation/assets/template.md) | `Templates/Master.md` | Create |
-| The item's template | [template.md](../../umbraco-content-requirements-documentation/assets/template.md) | `Templates/<MasterPascalCase>/<ItemAliasPascalCase>.md` | Create |
-| The listing's template | [template.md](../../umbraco-content-requirements-documentation/assets/template.md) | `Templates/<MasterPascalCase>/<ListingAliasPascalCase>.md` | Create |
-| The item page type | [document-type.md](../../umbraco-content-requirements-documentation/assets/document-type.md) | `Document-Types/<ItemAliasPascalCase>.md` | Create |
-| The listing page type, with its `Collection` row | [document-type.md](../../umbraco-content-requirements-documentation/assets/document-type.md) | `Document-Types/<ListingAliasPascalCase>.md` | Create |
-| The parent, with the listing added to Allowed children | [document-type.md](../../umbraco-content-requirements-documentation/assets/document-type.md) | `Document-Types/HomePage.md` | Update |
-| The changeset | [changeset.md](../../umbraco-content-requirements-documentation/assets/changeset.md) | `_changesets/<yyyy-mm-dd>-<slug>.md` | — |
+| Any new data type for an item field | `umbraco-content-requirements-documentation` → `assets/data-type.md` | `Data-Types/<Editor-Kind>/<Name-Slug>.md` | Create |
+| The SEO composition, only if the site has none | `umbraco-content-requirements-documentation` → `assets/composition.md` | `Document-Types/Compositions/SeoComposition.md` | Create |
+| The collection view | `umbraco-content-requirements-documentation` → `assets/collection-view-data-type.md` | `Data-Types/Collection-View/<Name-Slug>.md` | Create |
+| The master template, only if the site has none | `umbraco-content-requirements-documentation` → `assets/template.md` | `Templates/Master.md` | Create |
+| The item's template | `umbraco-content-requirements-documentation` → `assets/template.md` | `Templates/<MasterPascalCase>/<ItemAliasPascalCase>.md` | Create |
+| The listing's template | `umbraco-content-requirements-documentation` → `assets/template.md` | `Templates/<MasterPascalCase>/<ListingAliasPascalCase>.md` | Create |
+| The item page type | `umbraco-content-requirements-documentation` → `assets/document-type.md` | `Document-Types/<ItemAliasPascalCase>.md` | Create |
+| The listing page type, with its `Collection` row | `umbraco-content-requirements-documentation` → `assets/document-type.md` | `Document-Types/<ListingAliasPascalCase>.md` | Create |
+| The parent, with the listing added to Allowed children | `umbraco-content-requirements-documentation` → `assets/document-type.md` | `Document-Types/HomePage.md` | Update |
+| The changeset | `umbraco-content-requirements-documentation` → `assets/changeset.md` | `_changesets/<yyyy-mm-dd>-<slug>.md` | — |
 
 Points specific to a listing pair:
 
@@ -62,7 +62,7 @@ Points specific to a listing pair:
   it on any alias ending `ListingPage`.
 - The item's `Used by` names the listing; the listing's `Used by` names the parent and itself.
 - **The parent** is an existing type the change edits. Its page is written as
-  [requirements-lifecycle.md](../../umbraco-content-requirements-documentation/references/requirements-lifecycle.md#updating-a-type-that-already-exists)
+  `umbraco-content-requirements-documentation` → `references/requirements-lifecycle.md`, *Updating a type that already exists*
   describes.
 
 The changeset's checklist, in apply order:
@@ -85,9 +85,9 @@ The changeset's checklist, in apply order:
 
 For a listing pair, call out the **existing** parent that will change, and any shared data
 (authors, categories) left for a separate change. Then stop; see
-[the approval gate](../../umbraco-content-requirements-documentation/references/change-workflow.md#4-stop-for-approval).
+the approval gate (`umbraco-content-requirements-documentation` → `references/change-workflow.md`, *4. Stop for approval*).
 If the user asked for the backoffice steps and the MCP is not connected, see
-[apply-manually.md](../../umbraco-content-requirements-documentation/references/apply-manually.md#asked-for-the-steps-before-approval).
+`umbraco-content-requirements-documentation` → `references/apply-manually.md`, *Asked for the steps before approval*.
 
 ## 5. Apply
 
@@ -96,13 +96,13 @@ For a listing pair, also:
 - **The collection view.** Create it with `create-data-type`; its `values` are `pageSize`,
   `orderBy`, `orderDirection`, `includeProperties`, `layouts`, `icon` and `tabName`, in the shape
   read from an existing collection view as
-  [apply-via-mcp.md](../../umbraco-content-requirements-documentation/references/apply-via-mcp.md#tools)
+  `umbraco-content-requirements-documentation` → `references/apply-via-mcp.md`, *Tools*
   describes.
 - **The item first, then the listing.** The listing's allowed children need the item's id.
 - **The listing's fix-up** sets `collection` to `{ "id": <collection view id> }` along with the
   template, and, in the allowed-children step, `allowedDocumentTypes` to the item and itself.
 - **The parent** is updated last by read-modify-write, keeping every existing allowed child; see the
-  page [workflow](../../umbraco-add-page/references/workflow.md#5-apply).
+  page workflow (`umbraco-add-page` → `references/workflow.md`, *5. Apply*).
 
 ## 6. Verify and report
 
@@ -111,4 +111,4 @@ each type's allowed children are exactly as specified, and that the parent lists
 
 In the report, what is left (item 3) names: the listing template's rendering of its children
 (paging, ordering on the website), the item template's markup, and any data folders for shared
-item data (with [umbraco-add-data-folder](../../umbraco-add-data-folder/SKILL.md)).
+item data (with `umbraco-add-data-folder`).

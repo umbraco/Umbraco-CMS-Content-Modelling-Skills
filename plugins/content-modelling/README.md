@@ -41,7 +41,7 @@ block area), with the skill that owns each, are in the
 
 Two skills are foundations. **Conventions** holds the rules and **requirements documentation**
 holds the process. The builder skills hold only the decisions specific to what they build, and
-link into the two foundations for everything else. That is why all of them must be installed
+refer to the two foundations by name for everything else. That is why all of them must be installed
 together.
 
 ```mermaid

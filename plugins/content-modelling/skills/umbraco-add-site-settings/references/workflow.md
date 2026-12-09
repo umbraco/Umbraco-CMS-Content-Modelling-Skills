@@ -1,7 +1,7 @@
 # Workflow
 
 Follow
-[the six steps](../../umbraco-content-requirements-documentation/references/change-workflow.md).
+the six steps (`umbraco-content-requirements-documentation` → `references/change-workflow.md`).
 This file adds only what the settings singleton needs at each step.
 
 ## 1. Inspect
@@ -20,9 +20,9 @@ For site settings, establish:
 
 | Decision | For site settings | Rule |
 |---|---|---|
-| Schema: name, alias, folder, icon, description | Decided by `add-document-type` with the role site settings: Site Settings, `siteSettings`, the one root type without a `Page` suffix; the Document Types root, beside the pages; `icon-settings color-green`, the data colour; described by what it holds ("Settings for the whole site: logo, navigation, footer and defaults.") | [add-document-type workflow](../../umbraco-add-document-type/references/workflow.md#2-decide), [type-roles.md](../../umbraco-add-document-type/references/type-roles.md) |
-| Allowed at root | Yes, sorted after the home page | [allowed-children-and-root.md](../../umbraco-content-model-conventions/references/allowed-children-and-root.md#allowed-at-root) |
-| Allowed children, templates, compositions | None | [allowed-children-and-root.md](../../umbraco-content-model-conventions/references/allowed-children-and-root.md#site-settings), [templates.md](../../umbraco-content-model-conventions/references/templates.md) |
+| Schema: name, alias, folder, icon, description | Decided by `add-document-type` with the role site settings: Site Settings, `siteSettings`, the one root type without a `Page` suffix; the Document Types root, beside the pages; `icon-settings color-green`, the data colour; described by what it holds ("Settings for the whole site: logo, navigation, footer and defaults.") | add-document-type workflow (`umbraco-add-document-type` → `references/workflow.md`, *2. Decide*), `umbraco-add-document-type` → `references/type-roles.md` |
+| Allowed at root | Yes, sorted after the home page | `umbraco-content-model-conventions` → `references/allowed-children-and-root.md`, *Allowed at root* |
+| Allowed children, templates, compositions | None | `umbraco-content-model-conventions` → `references/allowed-children-and-root.md`, *Site settings*, `umbraco-content-model-conventions` → `references/templates.md` |
 | Tabs and sorts | Its own tabs, 0 to 9 in reading order | [tab-layout.md](tab-layout.md) |
 | Fields | Area-prefixed aliases, pickers for links, repeaters for structured lists | [tab-layout.md](tab-layout.md#field-rules) |
 | Vary by culture | Ask on a multi-language site: footer text and navigation labels usually vary; a tracking id does not | — |
@@ -38,10 +38,10 @@ the values have moved. The same rule applies to any existing property moved betw
 
 | Page | From | Location | Action |
 |---|---|---|---|
-| Any new data type (pickers, a script text area) | [data-type.md](../../umbraco-content-requirements-documentation/assets/data-type.md) | `Data-Types/<Editor-Kind>/<Name-Slug>.md` | Create |
-| Any repeater element and its Block List | via [umbraco-add-block](../../umbraco-add-block/SKILL.md) | `Document-Types/Elements/<AliasPascalCase>.md`, `Data-Types/Block-List/<Name-Slug>.md` | Create |
-| The settings type | [document-type.md](../../umbraco-content-requirements-documentation/assets/document-type.md) | `Document-Types/SiteSettings.md` | Create, or Update when one exists |
-| The changeset | [changeset.md](../../umbraco-content-requirements-documentation/assets/changeset.md) | `_changesets/<yyyy-mm-dd>-<slug>.md` | — |
+| Any new data type (pickers, a script text area) | `umbraco-content-requirements-documentation` → `assets/data-type.md` | `Data-Types/<Editor-Kind>/<Name-Slug>.md` | Create |
+| Any repeater element and its Block List | via `umbraco-add-block` | `Document-Types/Elements/<AliasPascalCase>.md`, `Data-Types/Block-List/<Name-Slug>.md` | Create |
+| The settings type | `umbraco-content-requirements-documentation` → `assets/document-type.md` | `Document-Types/SiteSettings.md` | Create, or Update when one exists |
+| The changeset | `umbraco-content-requirements-documentation` → `assets/changeset.md` | `_changesets/<yyyy-mm-dd>-<slug>.md` | — |
 
 Points specific to site settings:
 
@@ -50,7 +50,7 @@ Points specific to site settings:
 - Every property row has a Tab Sort between 0 and 9, and property sorts in hundreds within each tab.
 - `Used by` is `—`: nothing allows it as a child.
 - An existing `siteSettings` type that gains tabs or fields is an Update, written as
-  [requirements-lifecycle.md](../../umbraco-content-requirements-documentation/references/requirements-lifecycle.md#updating-a-type-that-already-exists)
+  `umbraco-content-requirements-documentation` → `references/requirements-lifecycle.md`, *Updating a type that already exists*
   describes.
 
 The changeset's checklist, in apply order:
@@ -67,9 +67,9 @@ The changeset's checklist, in apply order:
 For site settings, call out: any settings that currently live elsewhere and would need migrating,
 any script fields (editors can inject markup), and that the new root node must sort after the
 home page. Then stop; see
-[the approval gate](../../umbraco-content-requirements-documentation/references/change-workflow.md#4-stop-for-approval).
+the approval gate (`umbraco-content-requirements-documentation` → `references/change-workflow.md`, *4. Stop for approval*).
 If the user asked for the backoffice steps and the MCP is not connected, see
-[apply-manually.md](../../umbraco-content-requirements-documentation/references/apply-manually.md#asked-for-the-steps-before-approval).
+`umbraco-content-requirements-documentation` → `references/apply-manually.md`, *Asked for the steps before approval*.
 
 ## 5. Apply
 
@@ -81,7 +81,7 @@ For site settings, also:
 - **The content node** is created by the user in the Content section, at the root. Only one, and
   it must not become the first root node: the home page stays sorted first, or carries the domain
   in Culture and Hostnames, because the first root node that is a page owns `/`
-  ([root order](../../umbraco-content-model-conventions/references/allowed-children-and-root.md#allowed-at-root)).
+  (root order (`umbraco-content-model-conventions` → `references/allowed-children-and-root.md`, *Allowed at root*)).
   Tell the user this with the step, and ask them to check the sort order once the node exists.
 
 ## 6. Verify and report

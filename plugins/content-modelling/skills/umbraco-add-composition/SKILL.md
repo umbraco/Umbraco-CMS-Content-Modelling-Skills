@@ -23,12 +23,12 @@ requirements-first: write the change down, stop for the user's approval, apply i
 back.
 
 This skill decides only what is specific to a composition. The rules come from
-[`umbraco-content-model-conventions`](../umbraco-content-model-conventions/SKILL.md), and the
+`umbraco-content-model-conventions`, and the
 requirements doc format and
-[the six-step workflow](../umbraco-content-requirements-documentation/references/change-workflow.md)
+the six-step workflow (`umbraco-content-requirements-documentation` → `references/change-workflow.md`)
 from
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md);
-both must be installed alongside this one. If a link into either cannot be read, stop and say so.
+`umbraco-content-requirements-documentation`;
+both must be installed alongside this one. If either cannot be found or read, stop and say so.
 
 ## Steps
 
@@ -46,14 +46,14 @@ both must be installed alongside this one. If a link into either cannot be read,
 
 One approach, two mechanisms: the Umbraco Developer MCP when it is connected, otherwise a manual
 walkthrough generated from the same requirements doc; see
-[change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md#5-apply).
+`umbraco-content-requirements-documentation` → `references/change-workflow.md`, *5. Apply*.
 
 ## Used by another skill
 
-[`umbraco-add-page`](../umbraco-add-page/SKILL.md) calls this skill when a site has no SEO
+`umbraco-add-page` calls this skill when a site has no SEO
 composition yet: every page takes SEO, so the first page brings the composition with it
-([SEO is mandatory](../umbraco-add-page/references/workflow.md#seo-is-mandatory)).
-[`umbraco-add-listing-page`](../umbraco-add-listing-page/SKILL.md) does the same for its two
+(SEO is mandatory (`umbraco-add-page` → `references/workflow.md`, *SEO is mandatory*)).
+`umbraco-add-listing-page` does the same for its two
 pages. When called from another skill:
 
 - **Inspect, decide and write only.** Run steps 1 to 3 of [workflow.md](references/workflow.md):
@@ -67,7 +67,7 @@ pages. When called from another skill:
   listed for the caller to offer as optional Updates, not written as targets.
 - **Hand back** the pages, their dependency flags and the checklist rows (data type, folder,
   composition create and fix-up) for the caller's apply order
-  ([combined-changeset.md](../umbraco-add-page/references/combined-changeset.md)).
+  (`umbraco-add-page` → `references/combined-changeset.md`).
 - **Do not stop for approval and do not apply.** The caller owns the changeset and the single
   approval gate; the apply and verify notes in this skill's workflow still apply to the
   composition it wrote.
@@ -75,16 +75,16 @@ pages. When called from another skill:
 ## Version compatibility
 
 Targets **Umbraco 17+**. MCP tool names were checked as described in
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md#version-compatibility);
+`umbraco-content-requirements-documentation`, *Version compatibility*;
 the connected tool list is the authority.
 
 ## Best practices
 
 - **One concern, flat, fields only.** The composition rules are in
-  [compositions.md](../umbraco-content-model-conventions/references/compositions.md#rules).
+  `umbraco-content-model-conventions` → `references/compositions.md`, *Rules*.
 - **Every page takes the SEO composition.** For SEO, "every page" means every type with a
   template, and a page added later takes it as it is created
-  ([SEO is mandatory](../umbraco-add-page/references/workflow.md#seo-is-mandatory)). Sharing and
+  (SEO is mandatory (`umbraco-add-page` → `references/workflow.md`, *SEO is mandatory*)). Sharing and
   page details stay selective; see [when-to-apply.md](references/when-to-apply.md#which-types-take-it).
 - **Applying is editing existing types.** Every target is an existing type, often with content,
   changed by a full-body replace. Read it, modify it, write it, and compare the property count.
@@ -93,7 +93,7 @@ the connected tool list is the authority.
   values unless they are migrated first, so stop and say so; never remove a property to make room.
 - **"Just add it to every page" is not approval.** It is a request for the composition; the user
   still approves the exact list of targets at
-  [the approval gate](../umbraco-content-requirements-documentation/references/change-workflow.md#4-stop-for-approval).
+  the approval gate (`umbraco-content-requirements-documentation` → `references/change-workflow.md`, *4. Stop for approval*).
 
 ## Validation
 

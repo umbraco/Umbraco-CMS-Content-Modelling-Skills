@@ -26,12 +26,12 @@ change itself, is to say **before approval** which part of the request loses sto
 which does not, and to offer the safe alternative where one exists.
 
 The rules come from
-[`umbraco-content-model-conventions`](../umbraco-content-model-conventions/SKILL.md), and the
+`umbraco-content-model-conventions`, and the
 requirements doc format and
-[the six-step workflow](../umbraco-content-requirements-documentation/references/change-workflow.md)
+the six-step workflow (`umbraco-content-requirements-documentation` → `references/change-workflow.md`)
 from
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md);
-both must be installed alongside this one. If a link into either cannot be read, stop and say so.
+`umbraco-content-requirements-documentation`;
+both must be installed alongside this one. If either cannot be found or read, stop and say so.
 
 ## Steps
 
@@ -49,12 +49,12 @@ both must be installed alongside this one. If a link into either cannot be read,
 
 One approach, two mechanisms: the Umbraco Developer MCP when it is connected, otherwise a manual
 walkthrough generated from the same requirements doc; see
-[change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md#5-apply).
+`umbraco-content-requirements-documentation` → `references/change-workflow.md`, *5. Apply*.
 
 ## Version compatibility
 
 Targets **Umbraco 17+**. MCP tool names were checked as described in
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md#version-compatibility);
+`umbraco-content-requirements-documentation`, *Version compatibility*;
 the connected tool list is the authority.
 
 ## Best practices
@@ -76,7 +76,7 @@ the connected tool list is the authority.
   filled; say so and suggest a default where the data type supports one.
 - **"Just add the field" is a request for the change, not approval** of a requirements doc the
   user has not yet seen; the gate is in
-  [change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md#4-stop-for-approval).
+  `umbraco-content-requirements-documentation` → `references/change-workflow.md`, *4. Stop for approval*.
 
 ## Validation
 

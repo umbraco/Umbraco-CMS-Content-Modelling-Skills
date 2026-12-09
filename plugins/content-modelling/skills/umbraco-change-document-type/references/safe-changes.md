@@ -28,7 +28,7 @@ approves the loss, not just the change.
 Umbraco itself refuses two things, so they never reach the requirements doc: a composition on a
 type that is itself used as a composition, and a property alias that a composition already
 supplies; see
-[compositions.md](../../umbraco-content-model-conventions/references/compositions.md).
+`umbraco-content-model-conventions` → `references/compositions.md`.
 
 ## Renaming
 

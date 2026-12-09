@@ -6,7 +6,7 @@ project. If the site already has a composition for the concern, extend or reuse 
 second one for the same job.
 
 Each row is **one** composition
-([one concern each](../../umbraco-content-model-conventions/references/compositions.md#rules)).
+(one concern each (`umbraco-content-model-conventions` → `references/compositions.md`, *Rules*)).
 Two concerns that happen to be requested together (meta tags and a sharing image) are still two
 compositions.
 
@@ -21,14 +21,14 @@ compositions.
 | Navigation and sitemap visibility | Visibility Composition, `visibilityComposition` | Visibility (900) | — | `umbracoNaviHide` (True/false), `hideFromSitemap` (True/false) |
 
 The tab and group sorts are the global ones in
-[tabs-groups-sorts.md](../../umbraco-content-model-conventions/references/tabs-groups-sorts.md),
+`umbraco-content-model-conventions` → `references/tabs-groups-sorts.md`,
 and the aliases follow
-[property-aliases.md](../../umbraco-content-model-conventions/references/property-aliases.md).
+`umbraco-content-model-conventions` → `references/property-aliases.md`.
 
 ## Groups
 
 The group rule is in
-[tabs-groups-sorts.md](../../umbraco-content-model-conventions/references/tabs-groups-sorts.md#groups).
+`umbraco-content-model-conventions` → `references/tabs-groups-sorts.md`, *Groups*.
 Worked through for the shared `SEO` tab:
 
 - `seoComposition` alone in `SEO`: no group.
@@ -44,16 +44,16 @@ Reuse a built-in data type (Textstring, Textarea, True/false, Image Media Picker
 its configuration fits. A field with a constraint the built-in cannot express, such as a
 160-character limit on a meta description or a toggle that defaults on, gets its own data type,
 named and foldered by
-[naming.md](../../umbraco-content-model-conventions/references/naming.md#data-types)
+`umbraco-content-model-conventions` → `references/naming.md`, *Data types*
 (`Meta Description Text Area` in `Text Area/`, `Toggle (default on)` in `Toggle/`). That data type
 joins the changeset as its own requirements page, ahead of the composition. The reuse-or-create
-decision in depth belongs to [umbraco-add-data-type](../../umbraco-add-data-type/SKILL.md).
+decision in depth belongs to `umbraco-add-data-type`.
 
 ## Descriptions
 
 The composition's description starts "Adds ...", and each property description gives the example,
 fallback and default that apply
-([descriptions.md](../../umbraco-content-model-conventions/references/descriptions.md)). SEO and
+(`umbraco-content-model-conventions` → `references/descriptions.md`). SEO and
 sharing fields almost always have a fallback: say what it is ("Falls back to the page title if this
 is not set").
 

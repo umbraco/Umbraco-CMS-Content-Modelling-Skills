@@ -25,11 +25,11 @@ Most of the time the answer is "reuse". This skill exists so the site does not c
 near-identical text areas, and so a constraint such as a character limit lives in one place.
 
 The rules come from
-[`umbraco-content-model-conventions`](../umbraco-content-model-conventions/SKILL.md), and the
+`umbraco-content-model-conventions`, and the
 requirements doc format and the six-step workflow from
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md)
-([change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md));
-both must be installed alongside this one. If a link into either cannot be read, stop and say so.
+`umbraco-content-requirements-documentation`
+(`references/change-workflow.md`);
+both must be installed alongside this one. If either cannot be found or read, stop and say so.
 
 ## Steps
 
@@ -46,14 +46,14 @@ both must be installed alongside this one. If a link into either cannot be read,
 ### How to decide between MCP and manual
 
 MCP when connected, otherwise a manual walkthrough from the same requirements doc; see
-[change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md#5-apply).
+`umbraco-content-requirements-documentation` → `references/change-workflow.md`, *5. Apply*.
 
 ## Used by another skill
 
-[`umbraco-add-page`](../umbraco-add-page/SKILL.md) calls this skill for a page field nothing on
-the site fits, [`umbraco-add-block`](../umbraco-add-block/SKILL.md) and
-[`umbraco-add-element-type`](../umbraco-add-element-type/SKILL.md) for a block field (a colour
-palette, a dropdown of sizes), and [`umbraco-add-composition`](../umbraco-add-composition/SKILL.md)
+`umbraco-add-page` calls this skill for a page field nothing on
+the site fits, `umbraco-add-block` and
+`umbraco-add-element-type` for a block field (a colour
+palette, a dropdown of sizes), and `umbraco-add-composition`
 for a composition field such as a toggle that defaults on. When called from another skill:
 
 - **Inspect, decide and write only.** Run steps 1 to 3 of [workflow.md](references/workflow.md):
@@ -62,7 +62,7 @@ for a composition field such as a toggle that defaults on. When called from anot
   the editor-kind folder index if the folder is new.
 - **Hand back** the decision (reuse, by name, or the new page), its dependency flags and the
   checklist row, which the caller places first in its apply order
-  ([combined-changeset.md](../umbraco-add-page/references/combined-changeset.md)).
+  (`umbraco-add-page` → `references/combined-changeset.md`).
 - **Do not stop for approval and do not apply.** The caller owns the changeset, the single
   approval gate and the apply; the apply and verify notes in this skill's workflow still apply to
   the data type it wrote. Reconfiguring an existing data type is never part of a call from
@@ -75,7 +75,7 @@ Targets **Umbraco 17+**. The property editor and editor UI aliases in
 `Umbraco.Cms.Core` and `Umbraco.Cms.StaticAssets` packages; Umbraco 17 added separate date-only,
 time-only, unspecified and time-zone-aware date editors. MCP tool names were checked as described
 in
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md#version-compatibility);
+`umbraco-content-requirements-documentation`, *Version compatibility*;
 the connected tool list is the authority.
 
 ## Best practices
@@ -87,7 +87,7 @@ the connected tool list is the authority.
   it. Read its references before touching it, and create a qualified variant rather than bend a
   shared one for one field.
 - **Constraints belong in the data type**, not in property validation; see
-  [naming.md](../umbraco-content-model-conventions/references/naming.md#data-types).
+  `umbraco-content-model-conventions` → `references/naming.md`, *Data types*.
 - **Changing a property's editor can lose content.** Moving a property to a data type with a
   different value format (text to picker, single to multiple) leaves stored values unreadable.
   Stop and say so; never do it to existing content silently.
@@ -95,7 +95,7 @@ the connected tool list is the authority.
   is a new, qualified data type in its editor's folder.
 - **"Just make it 160 characters" is a request for the data type, not approval** of a
   requirements doc the user has not yet seen; the gate is in
-  [change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md#4-stop-for-approval).
+  `umbraco-content-requirements-documentation` → `references/change-workflow.md`, *4. Stop for approval*.
 
 ## Validation
 

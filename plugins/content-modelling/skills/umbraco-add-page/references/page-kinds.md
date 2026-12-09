@@ -12,15 +12,15 @@ alternative approaches: the workflow is the same for all of them.
 | **Name signals** | Home | About, Contact, Content, Landing, Campaign | Search, Sitemap, Error, Not Found, Login | Blog, News, Events, Articles, "listing", anything plural |
 | **Example alias** | `homePage` | `contentPage`, `contactPage` | `searchPage`, `xmlSitemapPage` | `articleListingPage` |
 | **Default template** | Yes | Yes | Yes, even though code drives it | Yes |
-| **This skill** | Adds it | Adds it | Adds it | **Hands off** to [umbraco-add-listing-page](../../umbraco-add-listing-page/SKILL.md) |
+| **This skill** | Adds it | Adds it | Adds it | **Hands off** to `umbraco-add-listing-page` |
 
 What each kind is allowed at root, which parent allows it and what it allows in turn are in
-[allowed-children-and-root.md](../../umbraco-content-model-conventions/references/allowed-children-and-root.md);
+`umbraco-content-model-conventions` → `references/allowed-children-and-root.md`;
 its icon and colour in
-[icons-and-colours.md](../../umbraco-content-model-conventions/references/icons-and-colours.md);
+`umbraco-content-model-conventions` → `references/icons-and-colours.md`;
 which compositions it takes in
-[compositions.md](../../umbraco-content-model-conventions/references/compositions.md); the
-template rule in [templates.md](../../umbraco-content-model-conventions/references/templates.md).
+`umbraco-content-model-conventions` → `references/compositions.md`; the
+template rule in `umbraco-content-model-conventions` → `references/templates.md`.
 Check any icon name against the site before using it.
 
 ## Settling the kind
@@ -29,7 +29,7 @@ Check any icon name against the site before using it.
    without asking.
 2. If it is plural or says "listing", "feed" or "archive", it is a listing and a new item type
    together. That is a listing pair: say so and hand off to
-   [umbraco-add-listing-page](../../umbraco-add-listing-page/SKILL.md) instead of building half
+   `umbraco-add-listing-page` instead of building half
    of it here.
 3. If the user says the page is rendered by a controller, a search index or an API, it is
    programmatic, whatever it is called.
@@ -68,7 +68,7 @@ wants a sharing image, and it may want indexing off.
 
 Out of scope here. A listing is only useful with its item type, its own collection view data type
 and the allowed-children pairing between them, which
-[umbraco-add-listing-page](../../umbraco-add-listing-page/SKILL.md) creates together. If the user
+`umbraco-add-listing-page` creates together. If the user
 insists on only the listing type, say that it will not be usable until the item type exists.
 
 **Related:** [workflow.md](workflow.md), [minimum-viable-page.md](minimum-viable-page.md),
