@@ -27,16 +27,16 @@ down, stop for the user's approval, apply it, then read it back.
 with an optional settings element and, for a repeater, its items. A repeater item, a settings model
 and a settings composition are elements but never blocks, and a content element becomes a block
 only when it is registered. Deciding which elements a block needs is
-[`umbraco-add-block`](../umbraco-add-block/SKILL.md)'s job, and it calls this skill once for each
+`umbraco-add-block`'s job, and it calls this skill once for each
 part. Where an element can be used is a block area, owned by
-[`umbraco-configure-block-editor`](../umbraco-configure-block-editor/SKILL.md). See
-[the terms](../umbraco-content-model-conventions/SKILL.md#terms).
+`umbraco-configure-block-editor`. See
+the terms (`umbraco-content-model-conventions`, *Terms*).
 
-The rules come from [`umbraco-content-model-conventions`](../umbraco-content-model-conventions/SKILL.md),
+The rules come from `umbraco-content-model-conventions`,
 and the requirements doc format and the six-step workflow from
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md)
-([change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md));
-both must be installed alongside this one. If a link into either cannot be read, stop and say so.
+`umbraco-content-requirements-documentation`
+(`references/change-workflow.md`);
+both must be installed alongside this one. If either cannot be found or read, stop and say so.
 
 ## Steps
 
@@ -52,19 +52,19 @@ both must be installed alongside this one. If a link into either cannot be read,
 ### How to decide between MCP and manual
 
 MCP when connected, otherwise a manual walkthrough from the same requirements doc; see
-[change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md#5-apply).
+`umbraco-content-requirements-documentation` → `references/change-workflow.md`, *5. Apply*.
 
 ## Used by another skill
 
-[`umbraco-add-block`](../umbraco-add-block/SKILL.md) calls this skill for each element a block is
-made of, and [`umbraco-add-page`](../umbraco-add-page/SKILL.md) calls it for a single element a
+`umbraco-add-block` calls this skill for each element a block is
+made of, and `umbraco-add-page` calls it for a single element a
 page needs that has no settings and no repeater. When called from another skill:
 
 - **Inspect, decide and write only.** Run steps 1 to 3 of [workflow.md](references/workflow.md):
   read what the site has, decide this element in its role, and write its requirements page.
 - **Hand back** the page written, its dependency flags and its checklist rows (create, move,
   fix-up), so the caller can merge them
-  ([combined-changeset.md](../umbraco-add-page/references/combined-changeset.md)).
+  (`umbraco-add-page` → `references/combined-changeset.md`).
 - **Do not stop for approval and do not apply.** The caller owns the changeset, the single
   approval gate and the apply; the apply and verify notes in this skill's workflow still apply to
   the element it wrote.
@@ -72,7 +72,7 @@ page needs that has no settings and no repeater. When called from another skill:
 ## Version compatibility
 
 Targets **Umbraco 17+**. MCP tool names were checked as described in
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md#version-compatibility);
+`umbraco-content-requirements-documentation`, *Version compatibility*;
 the connected tool list is the authority.
 
 ## Best practices
@@ -80,24 +80,24 @@ the connected tool list is the authority.
 - **Content and style stay apart.** A content element holds what editors write and never a
   colour, spacing or alignment field; those belong in a settings composition, composed into a
   settings model; see
-  [compositions.md](../umbraco-content-model-conventions/references/compositions.md#blocks-settings-compositions-and-settings-models).
+  `umbraco-content-model-conventions` → `references/compositions.md`, *Blocks: settings compositions and settings models*.
 - **No tabs on a content element**: one `Content` group, sort 0. Settings compositions are the one
   kind of element that carries a tab (`Style` 50 or `Settings` 100); see
-  [tabs-groups-sorts.md](../umbraco-content-model-conventions/references/tabs-groups-sorts.md#which-container-to-use).
+  `umbraco-content-model-conventions` → `references/tabs-groups-sorts.md`, *Which container to use*.
 - **A plain noun alias**, `...Block` only when the noun clashes with a media type, data type or
-  reserved word; see [naming.md](../umbraco-content-model-conventions/references/naming.md#suffixes).
+  reserved word; see `umbraco-content-model-conventions` → `references/naming.md`, *Suffixes*.
 - **One concern per settings composition**, and a settings model has no properties of its own.
   A new settings composition is composed into settings models by
-  [`umbraco-add-block`](../umbraco-add-block/SKILL.md) or
-  [`umbraco-change-document-type`](../umbraco-change-document-type/SKILL.md), not here; name that
+  `umbraco-add-block` or
+  `umbraco-change-document-type`, not here; name that
   as the follow-up.
 - **Short generic field aliases** on an element: `title`, not `accordionTitle`; see
-  [property-aliases.md](../umbraco-content-model-conventions/references/property-aliases.md).
+  `umbraco-content-model-conventions` → `references/property-aliases.md`.
 - **Create, move, fix-up.** Elements are created at the tree root and moved into their folder;
   sorts and descriptions are set in the fix-up.
 - **"Just create the element" is a request for the element, not approval** of a requirements doc
   the user has not yet seen; the gate is in
-  [change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md#4-stop-for-approval).
+  `umbraco-content-requirements-documentation` → `references/change-workflow.md`, *4. Stop for approval*.
 
 ## Validation
 

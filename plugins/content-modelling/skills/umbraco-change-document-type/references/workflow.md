@@ -1,7 +1,7 @@
 # Workflow
 
 Follow
-[the six steps](../../umbraco-content-requirements-documentation/references/change-workflow.md).
+the six steps (`umbraco-content-requirements-documentation` → `references/change-workflow.md`).
 This file adds only what a change to an existing type needs at each step.
 
 ## 1. Inspect
@@ -27,13 +27,13 @@ goes ahead:
 
 | Decision | For an existing type | Rule |
 |---|---|---|
-| A new property's place | The tab the type already uses for that kind of field; next sort in hundreds after the last property there | [tabs-groups-sorts.md](../../umbraco-content-model-conventions/references/tabs-groups-sorts.md) |
-| A new property's alias | Follows the type's existing prefixes; never a reserved alias | [property-aliases.md](../../umbraco-content-model-conventions/references/property-aliases.md) |
-| A new property's data type | An existing one whose configuration fits, else a new one by [umbraco-add-data-type](../../umbraco-add-data-type/SKILL.md) | [naming.md](../../umbraco-content-model-conventions/references/naming.md#data-types) |
-| A field several types need | Belongs on a composition, not on each type: hand off to [umbraco-add-composition](../../umbraco-add-composition/SKILL.md) | [compositions.md](../../umbraco-content-model-conventions/references/compositions.md#when-to-make-one) |
-| New allowed children | Per kind; the child type must exist first | [allowed-children-and-root.md](../../umbraco-content-model-conventions/references/allowed-children-and-root.md#allowed-children) |
-| A new folder | One of the three top-level folders, or a sub-folder applied to every feature | [tree-organisation.md](../../umbraco-content-model-conventions/references/tree-organisation.md) |
-| Departures the type already has | The project's convention wins; a change does not silently fix unrelated departures. Name them for [umbraco-review-content-model](../../umbraco-review-content-model/SKILL.md) | — |
+| A new property's place | The tab the type already uses for that kind of field; next sort in hundreds after the last property there | `umbraco-content-model-conventions` → `references/tabs-groups-sorts.md` |
+| A new property's alias | Follows the type's existing prefixes; never a reserved alias | `umbraco-content-model-conventions` → `references/property-aliases.md` |
+| A new property's data type | An existing one whose configuration fits, else a new one by `umbraco-add-data-type` | `umbraco-content-model-conventions` → `references/naming.md`, *Data types* |
+| A field several types need | Belongs on a composition, not on each type: hand off to `umbraco-add-composition` | `umbraco-content-model-conventions` → `references/compositions.md`, *When to make one* |
+| New allowed children | Per kind; the child type must exist first | `umbraco-content-model-conventions` → `references/allowed-children-and-root.md`, *Allowed children* |
+| A new folder | One of the three top-level folders, or a sub-folder applied to every feature | `umbraco-content-model-conventions` → `references/tree-organisation.md` |
+| Departures the type already has | The project's convention wins; a change does not silently fix unrelated departures. Name them for `umbraco-review-content-model` | — |
 
 ## 3. Write the requirements doc
 
@@ -41,15 +41,15 @@ A change to an existing type is these pages:
 
 | Page | From | Location | Action |
 |---|---|---|---|
-| Any new data type for a new field | [data-type.md](../../umbraco-content-requirements-documentation/assets/data-type.md) | `Data-Types/<Editor-Kind>/<Name-Slug>.md` | Create |
-| The type, as it will be after the change | [document-type.md](../../umbraco-content-requirements-documentation/assets/document-type.md) or [element-type.md](../../umbraco-content-requirements-documentation/assets/element-type.md) | Where it lives, `<AliasPascalCase>.md` | Update |
-| A parent whose allowed children change | [document-type.md](../../umbraco-content-requirements-documentation/assets/document-type.md) | `Document-Types/<AliasPascalCase>.md` | Update |
-| The changeset | [changeset.md](../../umbraco-content-requirements-documentation/assets/changeset.md) | `_changesets/<yyyy-mm-dd>-<slug>.md` | — |
+| Any new data type for a new field | `umbraco-content-requirements-documentation` → `assets/data-type.md` | `Data-Types/<Editor-Kind>/<Name-Slug>.md` | Create |
+| The type, as it will be after the change | `umbraco-content-requirements-documentation` → `assets/document-type.md` or `umbraco-content-requirements-documentation` → `assets/element-type.md` | Where it lives, `<AliasPascalCase>.md` | Update |
+| A parent whose allowed children change | `umbraco-content-requirements-documentation` → `assets/document-type.md` | `Document-Types/<AliasPascalCase>.md` | Update |
+| The changeset | `umbraco-content-requirements-documentation` → `assets/changeset.md` | `_changesets/<yyyy-mm-dd>-<slug>.md` | — |
 
 Points specific to a change:
 
 - The Update page shows the type **after** the change, complete, as
-  [requirements-lifecycle.md](../../umbraco-content-requirements-documentation/references/requirements-lifecycle.md#updating-a-type-that-already-exists)
+  `umbraco-content-requirements-documentation` → `references/requirements-lifecycle.md`, *Updating a type that already exists*
   describes. The changeset summary says what differs from the site: each property added, removed
   or changed, each child or composition added or removed, in words.
 - A removed property or composition is **not** in the Update page's table. The summary names it,
@@ -75,9 +75,9 @@ The changeset's checklist, in apply order:
 Call out, by name: every property or composition the change **removes** and what that loses,
 every property made mandatory and the nodes it affects, and any part of the request written as
 its safe alternative instead of as asked. Then stop; see
-[the approval gate](../../umbraco-content-requirements-documentation/references/change-workflow.md#4-stop-for-approval).
+the approval gate (`umbraco-content-requirements-documentation` → `references/change-workflow.md`, *4. Stop for approval*).
 If the user asked for the backoffice steps and the MCP is not connected, see
-[apply-manually.md](../../umbraco-content-requirements-documentation/references/apply-manually.md#asked-for-the-steps-before-approval).
+`umbraco-content-requirements-documentation` → `references/apply-manually.md`, *Asked for the steps before approval*.
 
 ## 5. Apply
 
@@ -86,7 +86,7 @@ For an existing type, also:
 - **Read, modify, write.** Read the type with `get-document-type-by-id` at apply time, change only
   what the Update page says, and send the whole body back with `update-document-type`; the fix-up
   pass in
-  [apply-via-mcp.md](../../umbraco-content-requirements-documentation/references/apply-via-mcp.md#the-fix-up-pass)
+  `umbraco-content-requirements-documentation` → `references/apply-via-mcp.md`, *The fix-up pass*
   is the same operation. A new property is appended to `properties` with its container, sort,
   description, mandatory flag and `variesByCulture`; a new container is appended to `containers`
   with its sort; a removal is the one case where an entry is deliberately left out, and only after

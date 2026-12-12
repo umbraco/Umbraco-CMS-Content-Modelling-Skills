@@ -22,21 +22,21 @@ place under a parent, and whatever else the page needs that the site does not ye
 a block area, a data type for one of its fields. Everything the page needs is written up together,
 approved once, then applied leaves first so each part exists before something depends on it.
 
-A template is what makes a page; see [the terms](../umbraco-content-model-conventions/SKILL.md#terms).
+A template is what makes a page; see the terms (`umbraco-content-model-conventions`, *Terms*).
 The parts a page is made of are each decided by the peer skill that owns that concept. This skill
 calls those peers, merges what they write into one changeset and owns the single approval. The
 peers are not its children: every one of them works on its own as well.
 
-The rules come from [`umbraco-content-model-conventions`](../umbraco-content-model-conventions/SKILL.md),
+The rules come from `umbraco-content-model-conventions`,
 and the requirements doc format and the six-step workflow from
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md)
-([change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md));
-both must be installed alongside this one, as must the peers below. If a link into any of them
+`umbraco-content-requirements-documentation`
+(`references/change-workflow.md`);
+both must be installed alongside this one, as must the peers below. If any of them
 cannot be read, stop and say so.
 
 This skill decides the kind, the template, the parent and children, and the SEO rule. The
 document type's schema comes from
-[umbraco-add-document-type](../umbraco-add-document-type/SKILL.md#used-by-another-skill) with the
+`umbraco-add-document-type`, *Used by another skill* with the
 role page; a block, a block area, the SEO composition or a new data type comes from its own peer.
 A peer called from here inspects, decides and writes its own requirements pages, then hands them
 back with their checklist rows. It does not stop for its own approval. Which peer writes which
@@ -71,18 +71,18 @@ A page is a document type visitors are meant to land on, and the template is wha
 Any node can have a URL; nothing renders it as a page without a template. When it is not clear
 whether visitors will land on the thing asked for (an office, an author, a careers entry), ask
 that one question and nothing else. A yes stays here. A no goes to
-[`umbraco-add-document-type`](../umbraco-add-document-type/SKILL.md), which asks the same question
+`umbraco-add-document-type`, which asks the same question
 the other way round and hands a page back here.
 
 ### How to decide between MCP and manual
 
 MCP when connected, otherwise a manual walkthrough from the same requirements doc; see
-[change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md#5-apply).
+`umbraco-content-requirements-documentation` → `references/change-workflow.md`, *5. Apply*.
 
 ## Version compatibility
 
 Targets **Umbraco 17+**. MCP tool names were checked as described in
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md#version-compatibility);
+`umbraco-content-requirements-documentation`, *Version compatibility*;
 the connected tool list is the authority.
 
 ## Best practices
@@ -92,25 +92,25 @@ the connected tool list is the authority.
   count afterwards.
 - **No page other than the home page goes at root.** A new page becomes creatable by joining a
   parent's allowed children, which makes the parent part of the change; see
-  [allowed-children-and-root.md](../umbraco-content-model-conventions/references/allowed-children-and-root.md#allowed-at-root).
+  `umbraco-content-model-conventions` → `references/allowed-children-and-root.md`, *Allowed at root*.
 - **A template is what makes it a page**, programmatic pages included; see
-  [templates.md](../umbraco-content-model-conventions/references/templates.md). What the template
+  `umbraco-content-model-conventions` → `references/templates.md`. What the template
   renders is implementation work, not schema.
 - **Every page takes SEO.** If the site has no SEO composition, the first page brings it with it;
   see [SEO is mandatory](references/workflow.md#seo-is-mandatory). Sharing and page-details
   compositions stay optional.
 - **A page is mostly compositions and behaviour.** Give it only the fields no composition
   supplies; a page with no properties of its own is normal, see
-  [compositions.md](../umbraco-content-model-conventions/references/compositions.md).
+  `umbraco-content-model-conventions` → `references/compositions.md`.
 - **One page, one approval.** A block, a block area or a data type the page needs joins the same
   changeset and is approved with it, leaves first; see
   [combined-changeset.md](references/combined-changeset.md). Do not split a page into several
   approvals, and do not let a peer stop for its own.
 - **Type the alias by hand**, never Umbraco's generated one for a name with an acronym; see
-  [naming.md](../umbraco-content-model-conventions/references/naming.md#casing).
+  `umbraco-content-model-conventions` → `references/naming.md`, *Casing*.
 - **"Just create it" is a request for the page, not approval** of a requirements doc the user has
   not yet seen; the gate is in
-  [change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md#4-stop-for-approval).
+  `umbraco-content-requirements-documentation` → `references/change-workflow.md`, *4. Stop for approval*.
 
 ## Validation
 

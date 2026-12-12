@@ -1,15 +1,15 @@
 # Naming and folders
 
 The name patterns are defined in
-[naming.md](../../umbraco-content-model-conventions/references/naming.md#data-types) and the
+`umbraco-content-model-conventions` → `references/naming.md`, *Data types* and the
 folder rule in
-[tree-organisation.md](../../umbraco-content-model-conventions/references/tree-organisation.md#data-types).
+`umbraco-content-model-conventions` → `references/tree-organisation.md`, *Data Types*.
 This file covers applying them.
 
 ## Choosing the name
 
 Apply the patterns in
-[naming.md](../../umbraco-content-model-conventions/references/naming.md#data-types). Worked
+`umbraco-content-model-conventions` → `references/naming.md`, *Data types*. Worked
 examples, as examples only:
 
 - Generic variants, `<Editor> (<qualifier>)`: `Toggle (default on)`, `Text Area (3 rows)`,
@@ -32,7 +32,7 @@ What the two placeholders should say:
 
 One folder per editor kind, named after the editor, created with the first custom data type of
 that kind; the rule is in
-[tree-organisation.md](../../umbraco-content-model-conventions/references/tree-organisation.md#data-types).
+`umbraco-content-model-conventions` → `references/tree-organisation.md`, *Data Types*.
 The folder names to use, by property editor:
 
 | Property editor | Folder |
@@ -61,10 +61,10 @@ built-in itself stays at the root of Data Types.
 ## The requirements page
 
 The page is `Data-Types/<Editor-Kind>/<Name-Slug>.md`, named as
-[requirements-format.md](../../umbraco-content-requirements-documentation/references/requirements-format.md#folder-layout)
+`umbraco-content-requirements-documentation` → `references/requirements-format.md`, *Folder layout*
 describes: `Toggle (default on)` becomes `Data-Types/Toggle/Toggle-default-on.md`. The folder is
 listed in Dependencies as a `data-type-container` and links to its index page, written from
-[folder-index.md](../../umbraco-content-requirements-documentation/assets/folder-index.md) if it
+`umbraco-content-requirements-documentation` → `assets/folder-index.md` if it
 does not exist yet.
 
 **Related:** [reuse-or-create.md](reuse-or-create.md), [workflow.md](workflow.md).

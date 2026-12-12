@@ -1,8 +1,8 @@
 # Approach A: a Block Grid per placement
 
-Follow [the six steps](../../umbraco-content-requirements-documentation/references/change-workflow.md),
+Follow the six steps (`umbraco-content-requirements-documentation` → `references/change-workflow.md`),
 starting with
-[the requirements folder](../../umbraco-content-requirements-documentation/references/change-workflow.md#before-step-1-the-requirements-folder).
+the requirements folder (`umbraco-content-requirements-documentation` → `references/change-workflow.md`, *Before step 1: the requirements folder*).
 This file adds only what a Block Grid placement needs at each step.
 
 ## When to choose this approach
@@ -27,16 +27,16 @@ are laid out. Each placement has its own Block Grid data type.
 | Limits | Optional minimum and maximum number of blocks | minimum 1 on a page that must have content |
 
 Names and folders come from
-[naming.md](../../umbraco-content-model-conventions/references/naming.md#data-types) and
-[tree-organisation.md](../../umbraco-content-model-conventions/references/tree-organisation.md#data-types);
+`umbraco-content-model-conventions` → `references/naming.md`, *Data types* and
+`umbraco-content-model-conventions` → `references/tree-organisation.md`, *Data Types*;
 the property's tab and sort from
-[tabs-groups-sorts.md](../../umbraco-content-model-conventions/references/tabs-groups-sorts.md).
+`umbraco-content-model-conventions` → `references/tabs-groups-sorts.md`.
 
 ### Rules
 
 - **One Block Grid per placement.** A sidebar that allows fewer blocks than the main area is its
   own data type, even though the lists overlap; see
-  [naming.md](../../umbraco-content-model-conventions/references/naming.md#data-types).
+  `umbraco-content-model-conventions` → `references/naming.md`, *Data types*.
 - **Register each block with its settings model** (the site's shared ones, or the block's bespoke
   one). A block registered without its settings element loses its style options in that placement.
   A block with no settings model is registered with settings `—`.
@@ -46,7 +46,7 @@ the property's tab and sort from
   block allowed only inside areas is "allowed in areas" and not "allowed at root".
 - **Adding a placement property to types is an Update of those types.** If the property belongs
   on every page, it goes on a composition, not on each type
-  ([`umbraco-add-composition`](../../umbraco-add-composition/SKILL.md)).
+  (`umbraco-add-composition`).
 
 ## Adding a block to an existing placement
 
@@ -64,8 +64,8 @@ uses the block before planning its removal. Never remove a block that content us
 Read the placement's existing Block Grid and its blocks (`get-data-type`), the elements and
 settings models to register (`get-document-type-by-id`), the types that have or will have the
 property, and the `Block Grid/` folder. A block that does not exist yet is made first with
-[`umbraco-add-block`](../../umbraco-add-block/SKILL.md), or a single element with
-[`umbraco-add-element-type`](../../umbraco-add-element-type/SKILL.md).
+`umbraco-add-block`, or a single element with
+`umbraco-add-element-type`.
 
 ## 2. Decide
 
@@ -74,21 +74,21 @@ Work through the Building blocks table above, in order.
 ## 3. Write the requirements doc
 
 The data type page comes from
-[block-data-type.md](../../umbraco-content-requirements-documentation/assets/block-data-type.md), at
+`umbraco-content-requirements-documentation` → `assets/block-data-type.md`, at
 `Data-Types/Block-Grid/<Name-Slug>.md`, with "Grid columns: 12." as the configuration sentence and
 one table row per block. Existing elements with no requirements page are plain text flagged
 `Exists`. Each type or composition that gains the property, and a Block Grid that gains a block,
 is an **Update** page, written as
-[requirements-lifecycle.md](../../umbraco-content-requirements-documentation/references/requirements-lifecycle.md#updating-a-type-that-already-exists)
+`umbraco-content-requirements-documentation` → `references/requirements-lifecycle.md`, *Updating a type that already exists*
 describes.
 
 ## 4. Stop for approval
 
 Call out any existing content affected (a removed block, a tightened limit) and every existing
 type that gains the property, then stop; see
-[the approval gate](../../umbraco-content-requirements-documentation/references/change-workflow.md#4-stop-for-approval).
+the approval gate (`umbraco-content-requirements-documentation` → `references/change-workflow.md`, *4. Stop for approval*).
 If the user asked for the backoffice steps without the MCP, see
-[apply-manually.md](../../umbraco-content-requirements-documentation/references/apply-manually.md#asked-for-the-steps-before-approval).
+`umbraco-content-requirements-documentation` → `references/apply-manually.md`, *Asked for the steps before approval*.
 
 ## 5. Apply
 

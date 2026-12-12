@@ -31,7 +31,7 @@ Two questions belong to every change:
 ## 2. Decide
 
 Work through the skill's decision table in order. Each row names the rule to open in
-[`umbraco-content-model-conventions`](../../umbraco-content-model-conventions/SKILL.md); apply the
+`umbraco-content-model-conventions`; apply the
 rule rather than restating it. Decide the name, folder, tabs and sorts **before** writing anything:
 an alias is read by templates, models and queries, and renaming it later is a breaking change.
 

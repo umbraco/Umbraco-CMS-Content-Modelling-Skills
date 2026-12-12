@@ -24,7 +24,7 @@ applied, and only after reading the result back is it marked applied.
 site from a requirements doc whose status is still `proposed`.
 
 The rules for *what* to put in a requirements doc (names, folders, tabs, sorts) live in the sibling
-skill [`umbraco-content-model-conventions`](../umbraco-content-model-conventions/SKILL.md). It must
+skill `umbraco-content-model-conventions`. It must
 be installed alongside this one. If that link cannot be read, stop and say so; do not work from
 memory.
 

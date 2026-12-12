@@ -1,7 +1,7 @@
 # Workflow
 
 Follow
-[the six steps](../../umbraco-content-requirements-documentation/references/change-workflow.md).
+the six steps (`umbraco-content-requirements-documentation` → `references/change-workflow.md`).
 This file adds only what a data type needs at each step.
 
 ## 1. Inspect
@@ -31,9 +31,9 @@ stop there unless a property is being changed.
 
 | Page | From | Location | Action |
 |---|---|---|---|
-| The data type | [data-type.md](../../umbraco-content-requirements-documentation/assets/data-type.md) | `Data-Types/<Editor-Kind>/<Name-Slug>.md` | Create, or Update for a changed one |
-| The type whose property uses it, when a property is added or moved | [document-type.md](../../umbraco-content-requirements-documentation/assets/document-type.md) or [element-type.md](../../umbraco-content-requirements-documentation/assets/element-type.md) | `Document-Types/<AliasPascalCase>.md`, or wherever the type lives | Update |
-| The changeset | [changeset.md](../../umbraco-content-requirements-documentation/assets/changeset.md) | `_changesets/<yyyy-mm-dd>-<slug>.md` | — |
+| The data type | `umbraco-content-requirements-documentation` → `assets/data-type.md` | `Data-Types/<Editor-Kind>/<Name-Slug>.md` | Create, or Update for a changed one |
+| The type whose property uses it, when a property is added or moved | `umbraco-content-requirements-documentation` → `assets/document-type.md` or `umbraco-content-requirements-documentation` → `assets/element-type.md` | `Document-Types/<AliasPascalCase>.md`, or wherever the type lives | Update |
+| The changeset | `umbraco-content-requirements-documentation` → `assets/changeset.md` | `_changesets/<yyyy-mm-dd>-<slug>.md` | — |
 
 Points specific to a data type:
 
@@ -46,7 +46,7 @@ Points specific to a data type:
 - **Used by** lists every property that will use the data type after this change. For an Update,
   it also lists every existing user, so the approver sees what else changes.
 - The type whose property is added or moved is an Update page, written as
-  [requirements-lifecycle.md](../../umbraco-content-requirements-documentation/references/requirements-lifecycle.md#updating-a-type-that-already-exists)
+  `umbraco-content-requirements-documentation` → `references/requirements-lifecycle.md`, *Updating a type that already exists*
   describes.
 
 The changeset's checklist, in apply order:
@@ -62,16 +62,16 @@ The changeset's checklist, in apply order:
 
 Call out every existing property the change touches, and any constraint that existing content may
 now break; then stop, as
-[the approval gate](../../umbraco-content-requirements-documentation/references/change-workflow.md#4-stop-for-approval)
+the approval gate (`umbraco-content-requirements-documentation` → `references/change-workflow.md`, *4. Stop for approval*)
 describes. If the user asked for the backoffice steps and the MCP is not connected, see
-[apply-manually.md](../../umbraco-content-requirements-documentation/references/apply-manually.md#asked-for-the-steps-before-approval).
+`umbraco-content-requirements-documentation` → `references/apply-manually.md`, *Asked for the steps before approval*.
 
 ## 5. Apply
 
 For a data type, also:
 
 - **The folder**, only when the checklist creates one; the folder tool's quirks are in
-  [apply-via-mcp.md](../../umbraco-content-requirements-documentation/references/apply-via-mcp.md#tools).
+  `umbraco-content-requirements-documentation` → `references/apply-via-mcp.md`, *Tools*.
 - **The create.** Build `values` from a `get-data-type` read of a data type with the same editor,
   changing only the settings the requirements doc names; never guess a configuration alias.
 - **An update.** Read the data type, change only the named settings, write the whole configuration

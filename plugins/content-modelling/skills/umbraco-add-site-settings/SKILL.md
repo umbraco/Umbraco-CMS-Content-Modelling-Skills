@@ -19,18 +19,18 @@ description: >
 Adds **the site settings singleton**: one `siteSettings` node at the root of the content tree that
 holds what belongs to the whole site (the logo, navigation, footer, social links, default sharing
 image, tracking codes). It is not the home page. Its schema is decided by
-[`umbraco-add-document-type`](../umbraco-add-document-type/SKILL.md#used-by-another-skill) with
+`umbraco-add-document-type`, *Used by another skill* with
 the role site settings; this skill adds the tabs, the root behaviour and the content node. It
 works requirements-first: write the change down, stop for the user's approval, apply it, then
 read it back.
 
 The rules come from
-[`umbraco-content-model-conventions`](../umbraco-content-model-conventions/SKILL.md), and the
+`umbraco-content-model-conventions`, and the
 requirements doc format and
-[the six-step workflow](../umbraco-content-requirements-documentation/references/change-workflow.md)
+the six-step workflow (`umbraco-content-requirements-documentation` → `references/change-workflow.md`)
 from
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md);
-both must be installed alongside this one. If a link into either cannot be read, stop and say so.
+`umbraco-content-requirements-documentation`;
+both must be installed alongside this one. If either cannot be found or read, stop and say so.
 
 ## Steps
 
@@ -48,32 +48,32 @@ both must be installed alongside this one. If a link into either cannot be read,
 
 One approach, two mechanisms: the Umbraco Developer MCP when it is connected, otherwise a manual
 walkthrough generated from the same requirements doc; see
-[change-workflow.md](../umbraco-content-requirements-documentation/references/change-workflow.md#5-apply).
+`umbraco-content-requirements-documentation` → `references/change-workflow.md`, *5. Apply*.
 
 ## Version compatibility
 
 Targets **Umbraco 17+**. MCP tool names were checked as described in
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md#version-compatibility);
+`umbraco-content-requirements-documentation`, *Version compatibility*;
 the connected tool list is the authority.
 
 ## Best practices
 
 - **Settings are not on the home page.** The rule is in
-  [allowed-children-and-root.md](../umbraco-content-model-conventions/references/allowed-children-and-root.md#site-settings);
+  `umbraco-content-model-conventions` → `references/allowed-children-and-root.md`, *Site settings*;
   it deliberately overrides the older advice to put settings on the root page.
 - **One type, one node per site.** A second site gets a second `siteSettings` content node, never
   a `micrositeSettings` type; how code finds the right node is agreed with the developer.
 - **The home page stays first at the content root.** A settings node sorted above it changes
-  every URL; see [root order](../umbraco-content-model-conventions/references/allowed-children-and-root.md#allowed-at-root)
+  every URL; see root order (`umbraco-content-model-conventions` → `references/allowed-children-and-root.md`, *Allowed at root*)
   and check the position after the user creates the node.
 - **Its tabs are its own, 0 to 9**, with no template, children or compositions; the rules are in
-  [tabs-groups-sorts.md](../umbraco-content-model-conventions/references/tabs-groups-sorts.md#global-tab-sorts)
-  and [templates.md](../umbraco-content-model-conventions/references/templates.md), the layout in
+  `umbraco-content-model-conventions` → `references/tabs-groups-sorts.md`, *Global tab sorts*
+  and `umbraco-content-model-conventions` → `references/templates.md`, the layout in
   [tab-layout.md](references/tab-layout.md).
 - **Moving settings off the home page loses their values** unless they are migrated. Stop and say
   so; never delete the home page's fields to make room.
 - **"Just add a settings node" is not approval.** It is a request for the change; stop at
-  [the approval gate](../umbraco-content-requirements-documentation/references/change-workflow.md#4-stop-for-approval).
+  the approval gate (`umbraco-content-requirements-documentation` → `references/change-workflow.md`, *4. Stop for approval*).
 
 ## Validation
 

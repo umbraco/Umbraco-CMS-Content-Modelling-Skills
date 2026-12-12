@@ -22,17 +22,17 @@ matters, how serious it is, and which skill would fix it. It changes nothing. A 
 input to a later, approved change, not the change itself.
 
 The rules come from the sibling skill
-[`umbraco-content-model-conventions`](../umbraco-content-model-conventions/SKILL.md), and reading
+`umbraco-content-model-conventions`, and reading
 the schema and linting a requirements folder come from
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md).
-**Both must be installed alongside this one.** If a link into either cannot be read, stop and say
+`umbraco-content-requirements-documentation`.
+**Both must be installed alongside this one.** If either cannot be found or read, stop and say
 so; do not work from memory.
 
 ## What to review from
 
 | Source | How | What it can prove |
 |---|---|---|
-| The live site, through the Umbraco Developer MCP | Read every type, data type and template with the read tools in [inspect-existing-schema.md](../umbraco-content-requirements-documentation/references/inspect-existing-schema.md) | What the site actually has |
+| The live site, through the Umbraco Developer MCP | Read every type, data type and template with the read tools in `umbraco-content-requirements-documentation` → `references/inspect-existing-schema.md` | What the site actually has |
 | A requirements folder | Run the requirements linter first, then the judgement checks below on the pages | What the requirements doc says; not that the site matches it |
 | Schema the user provides (an export, a read-back, a description) | Review what is given; list what was not provided | Only what was given |
 
@@ -58,7 +58,7 @@ Write the report from [review-report.md](assets/review-report.md).
 1. **Gather.** Read everything the source offers. With the MCP, read every document type with
    `get-document-type-by-id` (the only way to learn aliases) and every custom data type with
    `get-data-type`. With a requirements folder, run
-   [`lint-requirements.mjs`](../umbraco-content-requirements-documentation/scripts/lint-requirements.mjs)
+   `umbraco-content-requirements-documentation` → `scripts/lint-requirements.mjs`
    and keep its output.
 2. **Check.** Go through each checks file. Record every finding with the artefact, the rule, the
    evidence and a severity.
@@ -83,7 +83,7 @@ Write the report from [review-report.md](assets/review-report.md).
 ## Version compatibility
 
 Targets **Umbraco 17+**. The MCP read tools were checked as described in
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md#version-compatibility);
+`umbraco-content-requirements-documentation`, *Version compatibility*;
 the connected tool list is the authority.
 
 ## Best practices

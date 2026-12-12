@@ -5,7 +5,7 @@ shows the listing's children as a sortable, searchable table in the backoffice, 
 longer crowd the content tree. Each listing gets its own collection view data type, set on the
 listing type's `Collection` row; the one exception is listings of the same item type, which may
 share one. The rule is in
-[allowed-children-and-root.md](../../umbraco-content-model-conventions/references/allowed-children-and-root.md#listings).
+`umbraco-content-model-conventions` → `references/allowed-children-and-root.md`, *Listings*.
 
 ## The data type
 
@@ -23,7 +23,7 @@ share one. The rule is in
 | Tab name | The plural of the item, as editors say it | `Articles` |
 
 Start from the template
-[collection-view-data-type.md](../../umbraco-content-requirements-documentation/assets/collection-view-data-type.md).
+`umbraco-content-requirements-documentation` → `assets/collection-view-data-type.md`.
 A requirements page for this data type lives in `Data-Types/Collection-View/`, and the linter
 checks that a listing page's `Collection` row names one.
 

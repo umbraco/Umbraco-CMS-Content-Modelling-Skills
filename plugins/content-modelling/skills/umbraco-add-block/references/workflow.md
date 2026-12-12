@@ -1,8 +1,8 @@
 # Workflow
 
-Follow [the six steps](../../umbraco-content-requirements-documentation/references/change-workflow.md).
+Follow the six steps (`umbraco-content-requirements-documentation` → `references/change-workflow.md`).
 This file adds only what a block needs at each step. Each element the block is made of is decided
-by [`umbraco-add-element-type`](../../umbraco-add-element-type/references/workflow.md) in the role
+by `umbraco-add-element-type` → `references/workflow.md` in the role
 that part plays; this file decides which parts the block has and how they fit.
 
 ## 1. Inspect
@@ -17,18 +17,18 @@ For a block, these are the answers you need before deciding anything:
 | Which settings models and settings compositions exist, and what do they offer? | Reuse a shared settings model before creating one |
 | Which data types exist for the fields (text, rich text, media, link, colour)? | Reuse before creating |
 | On a multi-language site, do the existing elements vary by culture? | A new block matches the blocks beside it; see step 2 |
-| Where will the block be used? | A block area the user names is updated in this change; otherwise the placement is named in the summary as the follow-up for [umbraco-configure-block-editor](../../umbraco-configure-block-editor/SKILL.md) |
+| Where will the block be used? | A block area the user names is updated in this change; otherwise the placement is named in the summary as the follow-up for `umbraco-configure-block-editor` |
 | If a block area is named, what does its Block Grid register now? | Read it with `get-data-type`: the Update keeps every existing entry ([Registering in a named block area](#registering-in-a-named-block-area)) |
 
 ## 2. Decide
 
 | Decision | For a block | Rule |
 |---|---|---|
-| The content element: name, alias, folder, container, fields, icon, description | One element in the role content element: plain noun alias, `Elements/`, one `Content` group, content fields only | [add-element-type workflow](../../umbraco-add-element-type/references/workflow.md#2-decide), [element-roles.md](../../umbraco-add-element-type/references/element-roles.md) |
+| The content element: name, alias, folder, container, fields, icon, description | One element in the role content element: plain noun alias, `Elements/`, one `Content` group, content fields only | add-element-type workflow (`umbraco-add-element-type` → `references/workflow.md`, *2. Decide*), `umbraco-add-element-type` → `references/element-roles.md` |
 | Style options | None (no settings element; settings are optional), a shared settings model, or a bespoke one built from settings compositions | [settings-models.md](settings-models.md) |
 | Repeated fields | A child element in the role repeater item, and its Block List | [nested-items.md](nested-items.md) |
-| Compositions on the content element | None. Page compositions never go on elements | [compositions.md](../../umbraco-content-model-conventions/references/compositions.md) |
-| Vary by culture | `No` on a single-language site; `Yes` when blocks must be translated, which needs the type and its properties to vary | [requirements-format.md](../../umbraco-content-requirements-documentation/references/requirements-format.md#properties), Culture paragraph |
+| Compositions on the content element | None. Page compositions never go on elements | `umbraco-content-model-conventions` → `references/compositions.md` |
+| Vary by culture | `No` on a single-language site; `Yes` when blocks must be translated, which needs the type and its properties to vary | `umbraco-content-requirements-documentation` → `references/requirements-format.md`, *Properties*, Culture paragraph |
 | Placement | An existing block area the user names is updated in this change; otherwise a follow-up | [Registering in a named block area](#registering-in-a-named-block-area) |
 
 Element types have no allowed children, are never allowed at root and have no template. They do
@@ -42,10 +42,10 @@ When the user names an existing block area ("add it to the main content grid"), 
 registered there in the same changeset. Its Block Grid becomes an **Update** page that adds one
 row, the content element with its settings model (or `—` when it has none), and keeps every
 existing row, as
-[approach A](../../umbraco-configure-block-editor/references/approach-a-block-grid-placement.md#adding-a-block-to-an-existing-placement)
+approach A (`umbraco-configure-block-editor` → `references/approach-a-block-grid-placement.md`, *Adding a block to an existing placement*)
 describes; its spans and group follow the blocks already there. A block area that does not exist
 yet, or any other change to an area, is not made here: name it as the follow-up for
-[umbraco-configure-block-editor](../../umbraco-configure-block-editor/SKILL.md).
+`umbraco-configure-block-editor`.
 
 ## 3. Write the requirements doc
 
@@ -53,14 +53,14 @@ A block is these pages, as needed, in this order:
 
 | Page | From | Location | Action |
 |---|---|---|---|
-| A new data type for a field, only if needed | [data-type.md](../../umbraco-content-requirements-documentation/assets/data-type.md) | `Data-Types/<Editor-Kind>/<Name-Slug>.md` | Create |
-| Each new settings composition | [element-type.md](../../umbraco-content-requirements-documentation/assets/element-type.md) | `Document-Types/Elements/Compositions/<AliasPascalCase>.md` | Create |
-| A new settings model | [element-type.md](../../umbraco-content-requirements-documentation/assets/element-type.md) | `Document-Types/Elements/Settings/<AliasPascalCase>.md` | Create |
-| The child element of a repeater | [element-type.md](../../umbraco-content-requirements-documentation/assets/element-type.md) | `Document-Types/Elements/<AliasPascalCase>.md` | Create |
-| The repeater's Block List | [block-data-type.md](../../umbraco-content-requirements-documentation/assets/block-data-type.md) | `Data-Types/Block-List/<Name-Slug>.md` | Create |
-| The content element | [element-type.md](../../umbraco-content-requirements-documentation/assets/element-type.md) | `Document-Types/Elements/<AliasPascalCase>.md` | Create |
-| The block area, only when the user named an existing one | [block-data-type.md](../../umbraco-content-requirements-documentation/assets/block-data-type.md) | `Data-Types/Block-Grid/<Name-Slug>.md` | Update |
-| The changeset | [changeset.md](../../umbraco-content-requirements-documentation/assets/changeset.md) | `_changesets/<yyyy-mm-dd>-<slug>.md` | — |
+| A new data type for a field, only if needed | `umbraco-content-requirements-documentation` → `assets/data-type.md` | `Data-Types/<Editor-Kind>/<Name-Slug>.md` | Create |
+| Each new settings composition | `umbraco-content-requirements-documentation` → `assets/element-type.md` | `Document-Types/Elements/Compositions/<AliasPascalCase>.md` | Create |
+| A new settings model | `umbraco-content-requirements-documentation` → `assets/element-type.md` | `Document-Types/Elements/Settings/<AliasPascalCase>.md` | Create |
+| The child element of a repeater | `umbraco-content-requirements-documentation` → `assets/element-type.md` | `Document-Types/Elements/<AliasPascalCase>.md` | Create |
+| The repeater's Block List | `umbraco-content-requirements-documentation` → `assets/block-data-type.md` | `Data-Types/Block-List/<Name-Slug>.md` | Create |
+| The content element | `umbraco-content-requirements-documentation` → `assets/element-type.md` | `Document-Types/Elements/<AliasPascalCase>.md` | Create |
+| The block area, only when the user named an existing one | `umbraco-content-requirements-documentation` → `assets/block-data-type.md` | `Data-Types/Block-Grid/<Name-Slug>.md` | Update |
+| The changeset | `umbraco-content-requirements-documentation` → `assets/changeset.md` | `_changesets/<yyyy-mm-dd>-<slug>.md` | — |
 
 Points specific to a block:
 
@@ -69,11 +69,11 @@ Points specific to a block:
   and lists its settings compositions in the Compositions row.
 - The content element's `Used by` names the block area it is registered in. If no area is part of
   this change, write `—` and name the placement in the changeset summary as the follow-up for
-  [umbraco-configure-block-editor](../../umbraco-configure-block-editor/SKILL.md). Say there
+  `umbraco-configure-block-editor`. Say there
   which settings model belongs with the block.
 - An existing settings model that gains a settings composition, an existing element this change
   edits, or the Block Grid that gains the block is an **Update** page; see
-  [requirements-lifecycle.md](../../umbraco-content-requirements-documentation/references/requirements-lifecycle.md#updating-a-type-that-already-exists).
+  `umbraco-content-requirements-documentation` → `references/requirements-lifecycle.md`, *Updating a type that already exists*.
   The grid's page keeps every existing block row and adds one.
 
 The changeset's checklist, in apply order:
@@ -94,16 +94,16 @@ The changeset's checklist, in apply order:
 
 Call out which parts are shared (a settings model or settings composition other blocks will
 reuse), and the existing block area that changes, then stop; see
-[the approval gate](../../umbraco-content-requirements-documentation/references/change-workflow.md#4-stop-for-approval).
+the approval gate (`umbraco-content-requirements-documentation` → `references/change-workflow.md`, *4. Stop for approval*).
 If the user asked for the backoffice steps without the MCP, see
-[apply-manually.md](../../umbraco-content-requirements-documentation/references/apply-manually.md#asked-for-the-steps-before-approval).
+`umbraco-content-requirements-documentation` → `references/apply-manually.md`, *Asked for the steps before approval*.
 
 ## 5. Apply
 
 For a block, also:
 
 - **Each element** is created at the tree root, moved into its folder and fixed up as
-  [umbraco-add-element-type](../../umbraco-add-element-type/references/workflow.md#5-apply)
+  `umbraco-add-element-type` → `references/workflow.md`, *5. Apply*
   describes for its role.
 - **The Block List.** Create it with `create-data-type` after the child element exists, copying
   the shape of its `values` from an existing Block List on the site read with `get-data-type`.
@@ -114,7 +114,7 @@ For a block, also:
   when the block has no settings), root or areas and column spans, keep every existing entry
   unchanged, and write the whole
   configuration back with `update-data-type`, as
-  [approach A](../../umbraco-configure-block-editor/references/approach-a-block-grid-placement.md#5-apply)
+  approach A (`umbraco-configure-block-editor` → `references/approach-a-block-grid-placement.md`, *5. Apply*)
   describes.
 
 ## 6. Verify and report
@@ -125,5 +125,5 @@ Block List registers the child with the specified amount, and, when the block wa
 the Block Grid lists every block it had before plus this one, with its settings element or none.
 
 In the report, what is left is: registering the block (and its settings model) in any block area
-it was not placed in, with [umbraco-configure-block-editor](../../umbraco-configure-block-editor/SKILL.md),
+it was not placed in, with `umbraco-configure-block-editor`,
 anything in the Apply log, and the block's Razor partial view, which is implementation work.

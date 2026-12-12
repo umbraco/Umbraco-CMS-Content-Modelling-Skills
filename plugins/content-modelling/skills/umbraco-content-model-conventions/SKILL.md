@@ -24,7 +24,7 @@ conventions, not Umbraco requirements.
 
 This skill **creates nothing**. It answers "what is the rule?" and the reason behind it. Writing the
 requirements doc and applying it to a site belong to the sibling skill
-[`umbraco-content-requirements-documentation`](../umbraco-content-requirements-documentation/SKILL.md).
+`umbraco-content-requirements-documentation`.
 
 ## How to use this index
 
@@ -32,7 +32,7 @@ requirements doc and applying it to a site belong to the sibling skill
   reference file, and apply the rule before you write the requirements doc.
 - **Checking one decision in an existing model:** scan for the signatures in the *Look for*
   column, then open the files that match. A review of a whole model, ranked and reported, is
-  [`umbraco-review-content-model`](../umbraco-review-content-model/SKILL.md)'s job.
+  `umbraco-review-content-model`'s job.
 - **Explaining a rule:** each reference file gives the reason and, where one exists, the rejected
   alternative. Quote the reason rather than inventing one.
 - **An existing project disagrees with a rule:** the project's established convention wins for

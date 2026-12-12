@@ -20,14 +20,14 @@ what it may compose. Settle the role first.
 | **Linter role** | element | element | settings model | settings composition |
 
 Names and suffixes come from
-[naming.md](../../umbraco-content-model-conventions/references/naming.md#suffixes), folders from
-[tree-organisation.md](../../umbraco-content-model-conventions/references/tree-organisation.md#document-types),
+`umbraco-content-model-conventions` → `references/naming.md`, *Suffixes*, folders from
+`umbraco-content-model-conventions` → `references/tree-organisation.md`, *Document Types*,
 containers from
-[tabs-groups-sorts.md](../../umbraco-content-model-conventions/references/tabs-groups-sorts.md#which-container-to-use),
+`umbraco-content-model-conventions` → `references/tabs-groups-sorts.md`, *Which container to use*,
 the settings rules from
-[compositions.md](../../umbraco-content-model-conventions/references/compositions.md#blocks-settings-compositions-and-settings-models).
+`umbraco-content-model-conventions` → `references/compositions.md`, *Blocks: settings compositions and settings models*.
 The requirements doc format gives the element template three shapes by folder
-([requirements-format.md](../../umbraco-content-requirements-documentation/references/requirements-format.md#properties));
+(`umbraco-content-requirements-documentation` → `references/requirements-format.md`, *Properties*);
 the linter enforces them.
 
 ## Settling the role
@@ -43,7 +43,7 @@ the linter enforces them.
 4. **A content element** otherwise: the thing editors pick from the catalogue and fill in.
 
 If the request is for the content element *and* its settings, or for a parent *and* its items,
-it is a block: hand off to [`umbraco-add-block`](../../umbraco-add-block/SKILL.md), which calls
+it is a block: hand off to `umbraco-add-block`, which calls
 this skill for each part.
 
 ## Role-specific points
@@ -60,7 +60,7 @@ culture matches the elements beside it on a multi-language site.
 Has no settings model unless each item is styled on its own, which is rare. Its fields are short
 and generic (`title`, `content`), never prefixed with the parent's name. It needs no Block List
 to exist; the list is created with the parent, by
-[nested-items.md](../../umbraco-add-block/references/nested-items.md).
+`umbraco-add-block` → `references/nested-items.md`.
 
 ### Settings model
 
@@ -69,7 +69,7 @@ rejects any. Built from at least one settings composition, passed in `compositio
 create. A shared model is named for what it serves (`blockSettings`, `titledBlockSettings`); a
 bespoke one for its block (`accordionSettings`). Which settings model a block uses, whether a new
 one is needed at all, and how it is described are decided in
-[settings-models.md](../../umbraco-add-block/references/settings-models.md#which-settings-model-a-block-uses).
+`umbraco-add-block` → `references/settings-models.md`, *Which settings model a block uses*.
 
 ### Settings composition
 
@@ -77,12 +77,12 @@ Follows the composition rules: one concern, flat, no template, never composed in
 element or a page type. Its tab is `Style` (50) for how the block looks or `Settings` (100) for
 how it behaves. The usual concerns, the purpose data type a fixed list of choices needs (it joins
 the changeset ahead of the composition) and the description are in
-[settings-models.md](../../umbraco-add-block/references/settings-models.md#settings-compositions).
+`umbraco-add-block` → `references/settings-models.md`, *Settings compositions*.
 
 A new settings composition does nothing until a settings model composes it. When the user asks
 for one on its own, do not update any settings model here: name composing it into the settings
-models that need it as the follow-up, for [umbraco-add-block](../../umbraco-add-block/SKILL.md)
-or [umbraco-change-document-type](../../umbraco-change-document-type/SKILL.md). A request that
+models that need it as the follow-up, for `umbraco-add-block`
+or `umbraco-change-document-type`. A request that
 starts from the blocks ("give our blocks a spacing option") is a block change: hand it to
 `umbraco-add-block`, which makes the composition and updates the models in one changeset.
 

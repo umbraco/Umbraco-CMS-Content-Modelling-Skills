@@ -31,7 +31,7 @@ docs/umbraco-schema/
 
 The folder a page is in decides which rules apply to it, so put it where the artefact lives in
 the backoffice. The tree itself is defined in
-[tree-organisation.md](../../umbraco-content-model-conventions/references/tree-organisation.md).
+`umbraco-content-model-conventions` → `references/tree-organisation.md`.
 
 | Artefact | File name | Template |
 |---|---|---|
@@ -89,7 +89,7 @@ compositions listed above.`
 
 Element types write `—` for Tab and Tab Sort, `Content` for Group and `0` for Group Sort. The
 sorts to use are in
-[tabs-groups-sorts.md](../../umbraco-content-model-conventions/references/tabs-groups-sorts.md).
+`umbraco-content-model-conventions` → `references/tabs-groups-sorts.md`.
 
 The element-type template serves three roles, and the folder decides which rules the linter
 applies:

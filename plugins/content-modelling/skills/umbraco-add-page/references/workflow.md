@@ -1,7 +1,7 @@
 # Workflow
 
 Follow
-[the six steps](../../umbraco-content-requirements-documentation/references/change-workflow.md).
+the six steps (`umbraco-content-requirements-documentation` → `references/change-workflow.md`).
 This file adds only what a page needs at each step. A page's parts are decided by peer skills;
 each one's `## Used by another skill` section says what it does when called from here, and
 [combined-changeset.md](combined-changeset.md) says how their pages merge into this one changeset.
@@ -32,11 +32,11 @@ each row names the rule or the peer to open.
 | Decision | For a page | Rule |
 |---|---|---|
 | Kind | Root, Content or Programmatic. Listing is handed off | [page-kinds.md](page-kinds.md) |
-| Schema: name, alias, folder, icon, description, tabs, own properties, vary by culture | Decided by `add-document-type` with the role page: Title Case name and camelCase alias ending `Page`, the Document Types root, the page colour, own fields on the `Content` tab | [add-document-type workflow](../../umbraco-add-document-type/references/workflow.md#2-decide), [type-roles.md](../../umbraco-add-document-type/references/type-roles.md) |
-| Compositions | The SEO composition always; the site's other page compositions by kind | [SEO is mandatory](#seo-is-mandatory), [when-to-apply.md](../../umbraco-add-composition/references/when-to-apply.md#which-types-take-it) |
-| Template | Named after the type, under the master | [templates.md](../../umbraco-content-model-conventions/references/templates.md) |
-| Allowed at root | `No`, unless the new type is the home page | [allowed-children-and-root.md](../../umbraco-content-model-conventions/references/allowed-children-and-root.md#allowed-at-root) |
-| Parent and allowed children | Per kind; the parent is updated in the same change | [allowed-children-and-root.md](../../umbraco-content-model-conventions/references/allowed-children-and-root.md#allowed-children) |
+| Schema: name, alias, folder, icon, description, tabs, own properties, vary by culture | Decided by `add-document-type` with the role page: Title Case name and camelCase alias ending `Page`, the Document Types root, the page colour, own fields on the `Content` tab | add-document-type workflow (`umbraco-add-document-type` → `references/workflow.md`, *2. Decide*), `umbraco-add-document-type` → `references/type-roles.md` |
+| Compositions | The SEO composition always; the site's other page compositions by kind | [SEO is mandatory](#seo-is-mandatory), `umbraco-add-composition` → `references/when-to-apply.md`, *Which types take it* |
+| Template | Named after the type, under the master | `umbraco-content-model-conventions` → `references/templates.md` |
+| Allowed at root | `No`, unless the new type is the home page | `umbraco-content-model-conventions` → `references/allowed-children-and-root.md`, *Allowed at root* |
+| Parent and allowed children | Per kind; the parent is updated in the same change | `umbraco-content-model-conventions` → `references/allowed-children-and-root.md`, *Allowed children* |
 | Blocks and the block area | Existing blocks are registered; a named block that does not exist is made by `add-block`; the area is `configure-block-editor`'s approach A | [combined-changeset.md](combined-changeset.md) |
 
 ### SEO is mandatory
@@ -46,9 +46,9 @@ needs a meta title and description. What that means depends on what the site has
 
 - **The site has an SEO composition.** The page lists it in Compositions, flagged `Exists`.
 - **The site has none.** It joins this changeset, written by
-  [`umbraco-add-composition`](../../umbraco-add-composition/SKILL.md#used-by-another-skill) with
+  `umbraco-add-composition`, *Used by another skill* with
   its standard fields (the SEO row of
-  [standard-compositions.md](../../umbraco-add-composition/references/standard-compositions.md#the-table)):
+  `umbraco-add-composition` → `references/standard-compositions.md`, *The table*):
   `metaTitle`, `metaDescription`, `isIndexable` and `canonicalUrlOverride` on the `SEO` tab (600),
   moving into a `Search` group (0) only once another composition shares that tab.
   `isIndexable` needs a toggle that defaults on; if the site has no such data type, `Toggle
@@ -58,7 +58,7 @@ needs a meta title and description. What that means depends on what the site has
 - **Other existing pages lack SEO.** List them in the changeset summary as optional Updates for
   the user to add at approval. They are not included by default; the change is one page. The
   clash check in
-  [when-to-apply.md](../../umbraco-add-composition/references/when-to-apply.md#what-blocks-a-type-from-taking-it)
+  `umbraco-add-composition` → `references/when-to-apply.md`, *What blocks a type from taking it*
   applies to each one the user adds.
 - **Sharing and page-details compositions** are not added when missing. Name them in the summary
   as a follow-up for `umbraco-add-composition`, and do not flag them Missing.
@@ -68,10 +68,10 @@ needs a meta title and description. What that means depends on what the site has
 Give the page a field only when no composition already supplies it, and reuse an existing data
 type whenever its configuration fits. When a field genuinely needs a configuration no data type on
 the site has, the new data type joins the changeset as its own requirements page, decided by
-[`umbraco-add-data-type`](../../umbraco-add-data-type/SKILL.md#used-by-another-skill) and
-foldered by [naming.md](../../umbraco-content-model-conventions/references/naming.md#data-types).
+`umbraco-add-data-type`, *Used by another skill* and
+foldered by `umbraco-content-model-conventions` → `references/naming.md`, *Data types*.
 A block area is a `mainContent` (or sidebar) property whose Block Grid is decided by
-[`umbraco-configure-block-editor`](../../umbraco-configure-block-editor/SKILL.md#used-by-another-skill).
+`umbraco-configure-block-editor`, *Used by another skill*.
 A page with no own properties writes the one line the requirements doc format gives for that case.
 
 ### The root question
@@ -94,13 +94,13 @@ data type) a page is these pages:
 
 | Page | From | Location | Action |
 |---|---|---|---|
-| Any new data type for an own field | [data-type.md](../../umbraco-content-requirements-documentation/assets/data-type.md) | `Data-Types/<Editor-Kind>/<Name-Slug>.md` | Create |
-| The SEO composition, only if the site has none | [composition.md](../../umbraco-content-requirements-documentation/assets/composition.md) | `Document-Types/Compositions/SeoComposition.md` | Create |
-| The master template, only if the site has none | [template.md](../../umbraco-content-requirements-documentation/assets/template.md) | `Templates/Master.md` | Create |
-| Its template | [template.md](../../umbraco-content-requirements-documentation/assets/template.md) | `Templates/<MasterPascalCase>/<AliasPascalCase>.md` | Create |
-| The page | [document-type.md](../../umbraco-content-requirements-documentation/assets/document-type.md) | `Document-Types/<AliasPascalCase>.md` | Create |
-| The parent, with the new type added to Allowed children | [document-type.md](../../umbraco-content-requirements-documentation/assets/document-type.md) | `Document-Types/HomePage.md` | Update |
-| The changeset | [changeset.md](../../umbraco-content-requirements-documentation/assets/changeset.md) | `_changesets/<yyyy-mm-dd>-<slug>.md` | — |
+| Any new data type for an own field | `umbraco-content-requirements-documentation` → `assets/data-type.md` | `Data-Types/<Editor-Kind>/<Name-Slug>.md` | Create |
+| The SEO composition, only if the site has none | `umbraco-content-requirements-documentation` → `assets/composition.md` | `Document-Types/Compositions/SeoComposition.md` | Create |
+| The master template, only if the site has none | `umbraco-content-requirements-documentation` → `assets/template.md` | `Templates/Master.md` | Create |
+| Its template | `umbraco-content-requirements-documentation` → `assets/template.md` | `Templates/<MasterPascalCase>/<AliasPascalCase>.md` | Create |
+| The page | `umbraco-content-requirements-documentation` → `assets/document-type.md` | `Document-Types/<AliasPascalCase>.md` | Create |
+| The parent, with the new type added to Allowed children | `umbraco-content-requirements-documentation` → `assets/document-type.md` | `Document-Types/HomePage.md` | Update |
+| The changeset | `umbraco-content-requirements-documentation` → `assets/changeset.md` | `_changesets/<yyyy-mm-dd>-<slug>.md` | — |
 
 When the page also needs a block, a block area or a data type, the pages those peers write join
 this changeset; [combined-changeset.md](combined-changeset.md) has the full table, the merge rules
@@ -112,7 +112,7 @@ Points specific to a page:
 - A content page lists itself in its own Allowed children, as a link to its own page. It does not
   list itself in Dependencies.
 - **The parent** is an existing type the change edits. Its page is written as
-  [requirements-lifecycle.md](../../umbraco-content-requirements-documentation/references/requirements-lifecycle.md#updating-a-type-that-already-exists)
+  `umbraco-content-requirements-documentation` → `references/requirements-lifecycle.md`, *Updating a type that already exists*
   describes.
 
 The changeset's checklist for the common case, in apply order:
@@ -127,7 +127,7 @@ The changeset's checklist for the common case, in apply order:
 ```
 
 A new data type or a new SEO composition, if there is one, comes first, as
-[apply-via-mcp.md](../../umbraco-content-requirements-documentation/references/apply-via-mcp.md#order)
+`umbraco-content-requirements-documentation` → `references/apply-via-mcp.md`, *Order*
 orders: the `Toggle (default on)` data type, then the `Compositions` folder and
 `seoComposition` with its fix-up, then the templates.
 
@@ -144,9 +144,9 @@ One approval for the whole changeset, including every part listed in
 - anything that rests on the user's word rather than a read of the site.
 
 What is left after the change belongs in the report (step 6), not here. Then stop; see
-[the approval gate](../../umbraco-content-requirements-documentation/references/change-workflow.md#4-stop-for-approval).
+the approval gate (`umbraco-content-requirements-documentation` → `references/change-workflow.md`, *4. Stop for approval*).
 If the user asked for the backoffice steps and the MCP is not connected, see
-[apply-manually.md](../../umbraco-content-requirements-documentation/references/apply-manually.md#asked-for-the-steps-before-approval).
+`umbraco-content-requirements-documentation` → `references/apply-manually.md`, *Asked for the steps before approval*.
 
 ## 5. Apply
 

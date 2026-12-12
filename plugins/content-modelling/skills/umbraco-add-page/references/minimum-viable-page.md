@@ -43,7 +43,7 @@ A single-language site with a home page (`homePage`), a master template, an exis
 `seoComposition` and no listing pages. The requirements folder is `docs/umbraco-schema/`. The
 home page has no requirements page and is read with the MCP, so its page is written from the
 read-back as an `Update`
-([requirements-lifecycle.md](../../umbraco-content-requirements-documentation/references/requirements-lifecycle.md#updating-a-type-that-already-exists));
+(`umbraco-content-requirements-documentation` → `references/requirements-lifecycle.md`, *Updating a type that already exists*);
 that page is not shown here.
 
 `Document-Types/ContentPage.md`:
