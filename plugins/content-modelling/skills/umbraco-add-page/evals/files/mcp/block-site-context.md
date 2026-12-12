@@ -47,7 +47,8 @@ Document Types/
 | Home Page | pageDetailsComposition, seoComposition, openGraphComposition | contentPage | — |
 | Content Page | pageDetailsComposition, seoComposition, openGraphComposition | contentPage | `mainContent` (Main Content Block Grid, Content 100, 100) |
 
-Home Page: `icon-home color-light-blue`, `allowedAsRoot: true`, default template `homePage`.
+Home Page: `icon-home color-light-blue`, `allowedAsRoot: true`, default template `homePage`, no
+description, at the root of the tree.
 Content Page: `icon-document color-light-blue`, `allowedAsRoot: false`, default template
 `contentPage`. Nothing varies by culture.
 
@@ -87,7 +88,8 @@ alignment."
 | Background Colour Picker | `Umbraco.ColorPicker` | `Color Picker/` |
 | Main Content Block Grid | `Umbraco.BlockGrid` | `Block Grid/` |
 
-**Main Content Block Grid** (get-data-type), `Umbraco.BlockGrid`, grid columns 12, no limits:
+**Main Content Block Grid** (get-data-type), `Umbraco.BlockGrid`, editor UI
+`Umb.PropertyEditorUi.BlockGrid`, grid columns 12, no limits, no block groups:
 
 | Content element | Settings element | At root | In areas | Column spans |
 |---|---|---|---|---|

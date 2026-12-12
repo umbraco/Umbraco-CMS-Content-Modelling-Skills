@@ -60,7 +60,17 @@ alignment."
 | Multi URL Picker | `Umbraco.MultiUrlPicker` | built-in |
 | Single URL Picker | `Umbraco.MultiUrlPicker` (max 1) | `Multi URL Picker/` |
 | Background Colour Picker | `Umbraco.ColorPicker` | `Color Picker/` |
-| Main Content Block Grid | `Umbraco.BlockGrid` | `Block Grid/` (registers hero and richText, each with blockSettings or titledBlockSettings) |
+| Main Content Block Grid | `Umbraco.BlockGrid` | `Block Grid/` |
+
+**Main Content Block Grid** (get-data-type), `Umbraco.BlockGrid`, editor UI
+`Umb.PropertyEditorUi.BlockGrid`, grid columns 12, no limits, no block groups:
+
+| Content element | Settings element | At root | In areas | Column spans |
+|---|---|---|---|---|
+| hero | titledBlockSettings | Yes | No | 12 |
+| richText | blockSettings | Yes | No | 12, 6 |
+
+Used by (get-references-data-type): `articlePage.mainContent`, `homePage.mainContent`.
 
 There is no `Block List/` data type folder yet.
 
