@@ -25,7 +25,7 @@ For a block, these are the answers you need before deciding anything:
 | Decision | For a block | Rule |
 |---|---|---|
 | The content element: name, alias, folder, container, fields, icon, description | One element in the role content element: plain noun alias, `Elements/`, one `Content` group, content fields only | add-element-type workflow (`umbraco-add-element-type` → `references/workflow.md`, *2. Decide*), `umbraco-add-element-type` → `references/element-roles.md` |
-| Style options | None (no settings element; settings are optional), a shared settings model, or a bespoke one built from settings compositions | [settings-models.md](settings-models.md) |
+| Style options | The shared settings model the area's other blocks use, unless the user says the block needs no styling or those blocks have none; a bespoke one built from settings compositions for options the shared ones lack | [settings-models.md](settings-models.md#which-settings-model-a-block-uses) |
 | Repeated fields | A child element in the role repeater item, and its Block List | [nested-items.md](nested-items.md) |
 | Compositions on the content element | None. Page compositions never go on elements | `umbraco-content-model-conventions` → `references/compositions.md` |
 | Vary by culture | `No` on a single-language site; `Yes` when blocks must be translated, which needs the type and its properties to vary | `umbraco-content-requirements-documentation` → `references/requirements-format.md`, *Properties*, Culture paragraph |

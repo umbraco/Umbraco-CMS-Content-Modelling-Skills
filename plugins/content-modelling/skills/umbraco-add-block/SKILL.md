@@ -83,8 +83,12 @@ the connected tool list is the authority.
 - **An element is not a block.** A block is a content element registered in a block area. Its
   settings model, settings compositions and repeater items are elements too, but they are parts of
   the block, never blocks of their own.
-- **Settings are optional.** A block with no style options gets no settings element and is
-  registered with settings `—`. Do not add a settings model "in case"; one can be added later.
+- **Settings are optional, and follow the area.** A block going into an area whose blocks use a
+  shared settings model takes the same one when the request says nothing about styling. It gets
+  settings `—` when the user says it needs no styling, or the area's blocks have no settings (or
+  there is no area); say that settings are optional and why this block has none. Do not create a
+  settings model "in case". See
+  [settings-models.md](references/settings-models.md#which-settings-model-a-block-uses).
 - **Content and style stay apart.** Colours, spacing and anchors never go on the element an
   editor fills in; they go on its settings element, built from settings compositions; see
   `umbraco-content-model-conventions` → `references/compositions.md`, *Blocks: settings compositions and settings models*.

@@ -1,8 +1,9 @@
 # Settings models and settings compositions
 
 A block has up to two halves in Umbraco: the **content** an editor writes and the **settings**
-that control how it looks. Each half is its own element type. The settings half is optional: a
-block with no style options has none. This file decides whether a block has one, and which.
+that control how it looks. Each half is its own element type. The settings half is optional, but
+a block follows the area it goes into: where the area's blocks have settings, it takes the same.
+This file decides whether a block has one, and which.
 The rules behind it are in
 `umbraco-content-model-conventions` → `references/compositions.md`, *Blocks: settings compositions and settings models*.
 
@@ -27,9 +28,16 @@ behind the request, is that skill's job; from here it is one part the block need
 
 ## Which settings model a block uses
 
+Read the block area first: which settings model each block it already registers uses. A block
+that offers fewer style options than its neighbours looks broken to editors, so a request that
+**says nothing** about styling still takes the shared model the area's other blocks use. Say so
+in the summary, as a choice the user can undo at approval. A request that **says** the block needs
+no styling options gets none: that is the user's decision, not a gap to fill.
+
 | The block needs | Use |
 |---|---|
-| No style options at all | No settings model; the block is registered with settings `—`. Do not add one "in case" |
+| Nothing said about styling, and the area's other blocks use a shared settings model | The same shared model: the untitled one, or the titled one if the block has a title. Every block in an area then offers editors the same background, anchor and other style options |
+| No style options: the user says it needs none, or the area's blocks have no settings either (or there is no area yet) | No settings model; the block is registered with settings `—`. Do not add one "in case" |
 | The usual options, and the block has no title | The site's shared settings model for untitled blocks |
 | The usual options, and the block has a title | The site's shared settings model for titled blocks |
 | An option the shared models do not offer | A bespoke `<block>Settings`, composed of the shared settings compositions plus a new one for the extra option |
