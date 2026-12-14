@@ -90,6 +90,19 @@ describe("loadRunResults", () => {
     assert.equal(results.with_skill[0].eval_id, "e", "eval id defaults to the folder name");
   });
 
+  it("counts every run-N folder of a config", () => {
+    const dir = makeIteration({
+      "e/with_skill/run-1/grading.json": grading(6, 7),
+      "e/with_skill/run-2/grading.json": grading(7, 7),
+      "e/with_skill/run-3/grading.json": grading(6, 7),
+      "e/with_skill/run-3/timing.json": { total_tokens: 42 },
+    });
+    const runs = loadRunResults(dir).with_skill;
+    assert.deepEqual(runs.map((r) => [r.run_number, r.passed]), [[1, 6], [2, 7], [3, 6]]);
+    assert.equal(runs[2].tokens, 42, "each run reads its own timing.json");
+    assert.equal(generateBenchmark(dir).metadata.runs_per_configuration, 3);
+  });
+
   it("uses the folder name when two eval folders share an eval_id", () => {
     const dir = makeIteration({
       "add-block-team/eval_metadata.json": { eval_id: 3, eval_name: "team" },
