@@ -26,6 +26,11 @@ child sits beside its parent in `Elements/`, where alphabetical order keeps them
 ## Rules
 
 - **Not numbered fields.** `panel1Title`, `panel2Title` limits the editor and cannot be reordered.
+- **Not numbered fields even when the user asks for them.** "Just give it fixed fields for 6
+  members" still gets the parent, the Block List and the child, with the user's limit as the Block
+  List's maximum. Say why in the answer (editors can't reorder or remove an entry, and every count
+  change is a schema change), and that keeping fixed fields is their call at approval. Do not
+  write the numbered version for them.
 - **Not a composition**; see
   `umbraco-content-model-conventions` → `references/compositions.md`, *Blocks: settings compositions and settings models*.
 - **A Block List, not a nested Block Grid.** Items are a list, not a layout.

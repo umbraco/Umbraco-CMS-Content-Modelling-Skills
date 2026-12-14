@@ -90,6 +90,20 @@ describe("loadRunResults", () => {
     assert.equal(results.with_skill[0].eval_id, "e", "eval id defaults to the folder name");
   });
 
+  it("uses the folder name when two eval folders share an eval_id", () => {
+    const dir = makeIteration({
+      "add-block-team/eval_metadata.json": { eval_id: 3, eval_name: "team" },
+      "add-block-team/with_skill/grading.json": grading(3, 7),
+      "add-page-about/eval_metadata.json": { eval_id: 3, eval_name: "about" },
+      "add-page-about/with_skill/grading.json": grading(7, 7),
+      "review-audit/eval_metadata.json": { eval_id: 1, eval_name: "audit" },
+      "review-audit/with_skill/grading.json": grading(6, 7),
+    });
+    const ids = loadRunResults(dir).with_skill.map((r) => r.eval_id).sort((a, b) => String(a).localeCompare(String(b)));
+    assert.deepEqual(ids, [1, "add-block-team", "add-page-about"]);
+    assert.equal(generateBenchmark(dir).metadata.evals_run.length, 3);
+  });
+
   it("skips a config whose grading.json is invalid", () => {
     const dir = makeIteration({ "e/with_skill/grading.json": "{not json" });
     assert.deepEqual(loadRunResults(dir), {});

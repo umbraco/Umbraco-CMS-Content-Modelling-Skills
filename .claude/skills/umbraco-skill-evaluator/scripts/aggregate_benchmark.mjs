@@ -129,13 +129,24 @@ export function loadRunResults(iterationDir) {
     return {};
   }
 
+  // Each skill numbers its evals from 1, so an iteration that runs evals from several skills holds
+  // folders with the same eval_id. Those folders keep their folder name as the id, so their runs are
+  // not merged.
+  const metadataByDir = new Map(evalDirs.map((d) => [d, readJson(path.join(d, "eval_metadata.json"))]));
+  const idCounts = new Map();
+  for (const metadata of metadataByDir.values()) {
+    if (metadata && typeof metadata === "object" && "eval_id" in metadata) {
+      idCounts.set(metadata.eval_id, (idCounts.get(metadata.eval_id) ?? 0) + 1);
+    }
+  }
+
   const results = {};
   for (const evalDir of evalDirs) {
     let evalId = path.basename(evalDir);
     let evalName = path.basename(evalDir);
-    const metadata = readJson(path.join(evalDir, "eval_metadata.json"));
+    const metadata = metadataByDir.get(evalDir);
     if (metadata && typeof metadata === "object") {
-      if ("eval_id" in metadata) evalId = metadata.eval_id;
+      if ("eval_id" in metadata && idCounts.get(metadata.eval_id) === 1) evalId = metadata.eval_id;
       if ("eval_name" in metadata) evalName = metadata.eval_name;
     }
 

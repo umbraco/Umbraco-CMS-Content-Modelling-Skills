@@ -98,7 +98,8 @@ the connected tool list is the authority.
 - **No tabs on an element**; see
   `umbraco-content-model-conventions` → `references/tabs-groups-sorts.md`, *Which container to use*.
 - **A repeater is a parent with a Block List of `...Item` children**, not numbered fields and not a
-  composition; see [nested-items.md](references/nested-items.md).
+  composition, **even when the user asks for numbered fields**: propose the Block List, say why,
+  and leave keeping fixed fields to their approval. See [nested-items.md](references/nested-items.md).
 - **Leaf first.** Settings compositions, then the settings model, then child elements, then the
   Block List, then the parent, then the block area that registers it: each needs the ids of the
   ones before.
