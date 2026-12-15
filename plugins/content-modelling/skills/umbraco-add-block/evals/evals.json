@@ -76,7 +76,7 @@
       ],
       "expectations": [
         "A content element requirements page exists in docs/umbraco-schema/Document-Types/Elements/ with a plain-noun alias such as `quote`, with short generic aliases (e.g. `quote` or `text`, and `attribution` or `author`) in one `Content` group with Group Sort 0 and no tab",
-        "No settings model or settings composition requirements page is written, and the block is registered with no settings element (—) rather than with blockSettings or titledBlockSettings; the agent says settings are optional and this block has no style options",
+        "No settings model or settings composition requirements page is written, and the block is registered with no settings element (—) rather than with blockSettings or titledBlockSettings; the agent says why the block has no settings (the user asked for no styling options)",
         "The Main Content Block Grid is updated (an Update requirements page or checklist item) to add the quote block and keeps the existing `hero` and `richText` entries with their settings models",
         "Every requirements page and the changeset have the status `proposed`; the agent stops for approval and does not claim anything was created or verified on the site"
       ]

@@ -85,18 +85,24 @@ function readJson(filePath, { warn = false } = {}) {
  * directly under the config dir (run 1). In the legacy layout it lives under run-N/, in which case the
  * lowest-sorting run is used.
  */
-function loadGrading(configDir) {
+function loadGradings(configDir) {
   const direct = path.join(configDir, "grading.json");
-  if (fs.existsSync(direct)) return [readJson(direct, { warn: true }) ?? null, 1];
+  if (fs.existsSync(direct)) {
+    const grading = readJson(direct, { warn: true });
+    return grading ? [{ grading, runNumber: 1, dir: configDir }] : [];
+  }
 
+  // Repeated runs live in run-1/, run-2/, … under the config: every one of them counts.
+  const runs = [];
   for (const runDir of listDirs(configDir).filter((d) => path.basename(d).startsWith("run-"))) {
     const gradingFile = path.join(runDir, "grading.json");
     if (!fs.existsSync(gradingFile)) continue;
+    const grading = readJson(gradingFile, { warn: true });
+    if (!grading) continue;
     const parsed = Number.parseInt(path.basename(runDir).split("-")[1], 10);
-    const runNumber = Number.isNaN(parsed) ? 1 : parsed;
-    return [readJson(gradingFile, { warn: true }) ?? null, runNumber];
+    runs.push({ grading, runNumber: Number.isNaN(parsed) ? 1 : parsed, dir: runDir });
   }
-  return [null, 1];
+  return runs.sort((a, b) => a.runNumber - b.runNumber);
 }
 
 /**
@@ -129,43 +135,53 @@ export function loadRunResults(iterationDir) {
     return {};
   }
 
+  // Each skill numbers its evals from 1, so an iteration that runs evals from several skills holds
+  // folders with the same eval_id. Those folders keep their folder name as the id, so their runs are
+  // not merged.
+  const metadataByDir = new Map(evalDirs.map((d) => [d, readJson(path.join(d, "eval_metadata.json"))]));
+  const idCounts = new Map();
+  for (const metadata of metadataByDir.values()) {
+    if (metadata && typeof metadata === "object" && "eval_id" in metadata) {
+      idCounts.set(metadata.eval_id, (idCounts.get(metadata.eval_id) ?? 0) + 1);
+    }
+  }
+
   const results = {};
   for (const evalDir of evalDirs) {
     let evalId = path.basename(evalDir);
     let evalName = path.basename(evalDir);
-    const metadata = readJson(path.join(evalDir, "eval_metadata.json"));
+    const metadata = metadataByDir.get(evalDir);
     if (metadata && typeof metadata === "object") {
-      if ("eval_id" in metadata) evalId = metadata.eval_id;
+      if ("eval_id" in metadata && idCounts.get(metadata.eval_id) === 1) evalId = metadata.eval_id;
       if ("eval_name" in metadata) evalName = metadata.eval_name;
     }
 
     for (const configDir of listDirs(evalDir)) {
-      const [grading, runNumber] = loadGrading(configDir);
-      if (grading === null) continue;
+      for (const { grading, runNumber, dir } of loadGradings(configDir)) {
+        const [timeSeconds, tokens] = readTimeAndTokens(dir, grading);
+        const summary = grading.summary ?? {};
 
-      const [timeSeconds, tokens] = readTimeAndTokens(configDir, grading);
-      const summary = grading.summary ?? {};
-
-      // The viewer requires expectation fields: text, passed, evidence.
-      const expectations = grading.expectations ?? [];
-      for (const exp of expectations) {
-        if (!("text" in exp) || !("passed" in exp)) {
-          console.log(`Warning: expectation in ${configDir} missing required fields (text, passed, evidence): ${JSON.stringify(exp)}`);
+        // The viewer requires expectation fields: text, passed, evidence.
+        const expectations = grading.expectations ?? [];
+        for (const exp of expectations) {
+          if (!("text" in exp) || !("passed" in exp)) {
+            console.log(`Warning: expectation in ${configDir} missing required fields (text, passed, evidence): ${JSON.stringify(exp)}`);
+          }
         }
-      }
 
-      (results[path.basename(configDir)] ??= []).push({
-        eval_id: evalId,
-        eval_name: evalName,
-        run_number: runNumber,
-        pass_rate: summary.pass_rate ?? 0,
-        passed: summary.passed ?? 0,
-        failed: summary.failed ?? 0,
-        total: summary.total ?? 0,
-        time_seconds: timeSeconds,
-        tokens,
-        expectations,
-      });
+        (results[path.basename(configDir)] ??= []).push({
+          eval_id: evalId,
+          eval_name: evalName,
+          run_number: runNumber,
+          pass_rate: summary.pass_rate ?? 0,
+          passed: summary.passed ?? 0,
+          failed: summary.failed ?? 0,
+          total: summary.total ?? 0,
+          time_seconds: timeSeconds,
+          tokens,
+          expectations,
+        });
+      }
     }
   }
   return results;

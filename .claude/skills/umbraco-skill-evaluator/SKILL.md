@@ -123,6 +123,9 @@ Execute this task:
 - Save outputs to: <workspace>/iteration-<N>/<eval-name>/with_skill/outputs/
 - Save your transcript to: <workspace>/iteration-<N>/<eval-name>/with_skill/transcript.md
 - Outputs to save: <what the user actually cares about — the final file(s), not scratch work>
+- The site: the task and its input files are the only source of what the Umbraco site holds and
+  whether the MCP is connected. Ignore any MCP server this session lists, connected or failed, and
+  do not call one.
 ```
 
 **Isolate both sides.** A run that can reach the skill's `evals/` folder will read the
@@ -131,6 +134,10 @@ expectations; telling it not to is not enough, and this has happened. So:
   not the skill folder itself.
 - Tell the baseline not to read `plugins/`, `.claude/`, the snapshot, or any Umbraco source
   checkout. Otherwise it finds the skill by browsing.
+- Keep the session's own MCP servers out of the run, with the *The site* line in the template.
+  A run sees the servers the parent session has, and a real `umbraco` server that fails to connect
+  read as "the MCP is not connected": one run skipped the Update page its eval tested. Where your
+  agent can start a run with no MCP servers at all, do that as well.
 
 **Baseline run prompt:** identical, but no skill path. For improving an existing skill, snapshot the previous version first (`cp -r <skill-path> <workspace>/skill-snapshot/`) and point the baseline subagent at the snapshot; save to `old_skill/outputs/` instead of `without_skill/outputs/`.
 
