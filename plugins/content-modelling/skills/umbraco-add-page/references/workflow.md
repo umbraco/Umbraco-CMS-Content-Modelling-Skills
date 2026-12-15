@@ -55,8 +55,12 @@ needs a meta title and description. What that means depends on what the site has
   (default on)` joins the changeset ahead of the composition, with the `Toggle/` folder and its
   index page. The page's Dependencies flag the composition **New in this changeset**, never
   **Missing**: Missing blocks approval, and the composition is in the change.
-- **Other existing pages lack SEO.** List them in the changeset summary as optional Updates for
-  the user to add at approval. They are not included by default; the change is one page. The
+- **The user asks to skip SEO.** Add it anyway, as above, and say in the answer why: a page
+  without it has no meta title or description, and adding the composition later means an Update
+  to every page that should have had it. The approval is where the user can still drop it; do
+  not drop it for them.
+- **Other existing pages lack SEO.** Name each one by alias in the changeset summary and in the
+  answer, as optional Updates for the user to add at approval. They are not included by default; the change is one page. The
   clash check in
   `umbraco-add-composition` → `references/when-to-apply.md`, *What blocks a type from taking it*
   applies to each one the user adds.

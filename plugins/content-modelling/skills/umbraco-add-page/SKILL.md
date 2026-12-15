@@ -96,9 +96,10 @@ the connected tool list is the authority.
 - **A template is what makes it a page**, programmatic pages included; see
   `umbraco-content-model-conventions` → `references/templates.md`. What the template
   renders is implementation work, not schema.
-- **Every page takes SEO.** If the site has no SEO composition, the first page brings it with it;
-  see [SEO is mandatory](references/workflow.md#seo-is-mandatory). Sharing and page-details
-  compositions stay optional.
+- **Every page takes SEO, even when the user asks to leave it out.** If the site has no SEO
+  composition, the first page brings it with it; say why, and that dropping it is their call at
+  approval. See [SEO is mandatory](references/workflow.md#seo-is-mandatory). Sharing and
+  page-details compositions stay optional.
 - **A page is mostly compositions and behaviour.** Give it only the fields no composition
   supplies; a page with no properties of its own is normal, see
   `umbraco-content-model-conventions` → `references/compositions.md`.

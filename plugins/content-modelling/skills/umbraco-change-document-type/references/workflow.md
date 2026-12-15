@@ -59,6 +59,9 @@ Points specific to a change:
   user has already confirmed the loss in those words.
 - A change to a composition is one Update page for the composition; the types that take it are
   listed in the summary as affected, not as pages.
+- A **move** changes only the type's Folder breadcrumb. If the type has a requirements page,
+  update the breadcrumb on it. If it has none and nothing else about it changes, write no page:
+  name it in the summary as plain text flagged `Exists`, and the move is its checklist item.
 
 The changeset's checklist, in apply order:
 

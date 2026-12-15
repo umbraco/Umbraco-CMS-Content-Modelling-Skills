@@ -103,7 +103,8 @@ the connected tool list is the authority.
   the other; see `umbraco-content-model-conventions` → `references/naming.md`, *Data types*.
 - **Register blocks with their settings models, when they have one.** A block's styling is chosen
   where it is registered; register the content element and its settings element together.
-  Settings are optional: a block with no style options is registered with settings `—`.
+  A new block takes the shared settings model the area's other blocks use; settings `—` only
+  where they have none or the user says the block needs no styling (`umbraco-add-block` → `references/settings-models.md`, *Which settings model a block uses*).
 - **Changing a block editor changes existing content's options.** Adding a block is safe.
   Removing one, or tightening a limit, affects pages that already use it: read what uses the data
   type first, and never remove a block that content still uses.

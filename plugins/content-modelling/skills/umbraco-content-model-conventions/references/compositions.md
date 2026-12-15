@@ -43,7 +43,9 @@ Blocks follow the same idea one level down.
 - **An element is not a block.** A block is a content element registered in a Block Grid or
   Block List. Settings models, settings compositions and repeater items are elements too, but they
   are parts of a block, never blocks themselves.
-- **Settings are optional.** A block with no style options is registered with no settings element.
+- **Settings are optional, but follow the area.** Unless the user says a block needs no styling,
+  it takes the shared settings model its area's other blocks use; a block with no style options is
+  registered with no settings element only where they have none.
 
 **Related:** [Tabs, groups and sort orders](tabs-groups-sorts.md), [Names, aliases and
 suffixes](naming.md).

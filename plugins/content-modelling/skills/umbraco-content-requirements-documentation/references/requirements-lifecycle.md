@@ -67,11 +67,17 @@ page is written in one of three ways, in this order of preference:
 
 1. **It already has a requirements page.** Edit that page, set its status back to `proposed`, and
    list it as `Update`.
-2. **It has none and the MCP is connected.** Read it with `get-document-type-by-id` and write its
-   page from the read-back, **complete**: every Definition row and every property, not only the
-   part that changes. If the read-back does not give every row the page needs, treat the type as
-   in case 3. Never write a partial page, and never fill a cell with a placeholder such as
-   "Unchanged".
+2. **It has none and the MCP is connected.** Read it (`get-document-type-by-id` for a type,
+   `get-data-type` for a data type) and write its page from the read-back, **complete**: every
+   Definition row and every property or block registration, not only the part that changes.
+   Never write a partial page, and never fill a cell with a placeholder such as "Unchanged".
+
+   A row the read-back leaves out is not by itself a reason to drop to case 3. Fill it when its
+   value follows without guessing: from the tree (the Folder breadcrumb, or the root), from the
+   editor alias (the Editor UI and Database type of a built-in editor), or because nothing is set
+   (no description, no block group: `—`). Treat the type as in case 3 only when a gap would mean
+   guessing what the site holds: a property, a composition, an allowed child, a block
+   registration or a setting the read-back does not show.
 3. **It has none and the MCP is not connected.** Do not reconstruct a page you cannot read. Name
    the type as plain text flagged `Exists`, make the change a checklist item in the changeset, and
    say in the summary that the type's current shape is the user's word.
